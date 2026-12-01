@@ -298,6 +298,7 @@ html.nobg #bg{display:none}
 .stage{position:relative;border-radius:26px;overflow:hidden;background:#141A4A;box-shadow:0 6px 0 #0D1034,0 18px 40px -12px #6B53EE88;user-select:none;-webkit-user-select:none;outline:3px solid #ffffff14;outline-offset:-3px}
 #rc{display:block;width:100%;height:clamp(400px,74vh,680px);touch-action:none;cursor:pointer}
 .stage.shake{animation:shake .4s}
+.stage.paused #rc{filter:blur(18px) brightness(.7)}.stage.paused .rq{visibility:hidden}
 .stage.flash::after{content:"";position:absolute;inset:0;background:#FF5A5F;opacity:0;animation:flash .5s ease;pointer-events:none}
 .rhud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:12px;pointer-events:none}
 .rmid,.rright{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
@@ -1480,7 +1481,7 @@ function startRun(){
   sizeFx();show('run');sizeRun();
   Object.assign(RUN,{on:true,paused:false,halt:true,lane:1,px:0,lives:+S.lives||3,maxLives:+S.lives||3,score:0,dist:0,n:0,correct:0,streak:0,bestStreak:0,mult:1,tier:1,lvl:1,shield:false,
     starsGot:0,objs:[],gate:null,t:0,v:ZF/9.5,last:performance.now(),log:[],topic:S.runTopic||'all',wobble:0,
-    pw:{magnet:0,double:0,slow:0},puffs:[],revived:false,fixedSpot:0,beat:false,_pw:'',scroll:0,fxs:[],shGates:0});
+    pw:{magnet:0,double:0,slow:0},puffs:[],revived:false,fixedSpot:0,beat:false,_pw:'',scroll:0,fxs:[],shGates:0,seen:new Set()});$('#stage').classList.remove('paused');
   RUN.shield=S.up.shield>=1;
   RUN.scen=Array.from({length:16},(_,i)=>newScen(i*(ZF+6)/16));
   RUN.best=(S.best['run-'+RUN.topic]||{}).score||0;
@@ -1499,8 +1500,10 @@ function hudRun(full){$('#rScore').textContent=Math.floor(RUN.score);
 function spawnGate(){
   if(!RUN.on||RUN.gate&&RUN.gate.z>0)return;
   const L=levelFor(RUN.n);let q,k=0,topic;
-  do{topic=RUN.topic==='all'?P(RT):RUN.topic;q=GEN[topic](L);k++}while(RUN.lastQ===q.q&&k<10);
-  RUN.lastQ=q.q;q.topic=topic;q.L=L;
+  /* never repeat a question within the same run (falls back gracefully if a topic runs low) */
+  if(!RUN.seen)RUN.seen=new Set();
+  do{topic=RUN.topic==='all'?P(RT):RUN.topic;q=GEN[topic](L);k++}while((RUN.seen.has(q.q)||RUN.lastQ===q.q)&&k<40);
+  RUN.lastQ=q.q;RUN.seen.add(q.q);q.topic=topic;q.L=L;
   const opts=shuf([q.a,...shuf(q.choices.filter(c=>c!==q.a)).slice(0,2)]);
   RUN.v=ZF/(travelTime(RUN.n,q)+(q.qvis?1.5:0));
   RUN.gate={type:'gate',z:ZF,q,opts,row:false};RUN.objs.push(RUN.gate);
@@ -1604,11 +1607,18 @@ function reviveCard(){RUN.revived=true;const topic=RUN.topic==='all'?P(RT):RUN.t
       setTimeout(()=>{box.querySelector('.fix-tail').innerHTML=`<div class="exp" style="text-align:left">${fx(q.exp)}</div><button class="next" type="button" id="rCont">See my score &rarr;</button>`;$('#rCont').onclick=runOver;$('#rCont').focus({preventScroll:true})},700)}})}
 function resumeAfterCrash(){if(!RUN.on)return;$('#rOver').hidden=true;if(RUN.lives<=0)return RUN.revived?runOver():reviveCard();
   RUN.objs=RUN.objs.filter(o=>o.type!=='gate');RUN.gate=null;RUN.halt=false;RUN.last=performance.now();spawnGate()}
-function pauseRun(p){if(!RUN.on||RUN.halt&&!RUN.paused)return;RUN.paused=p;const box=$('#rOver');
-  if(p){box.innerHTML=`<div class="rcard center"><h3 style="font-size:2rem">Paused</h3><p class="muted" style="margin:0">Score so far: <b>${Math.floor(RUN.score)}</b></p>
+/* Pausing hides the question, and resuming swaps in a brand-new one after a short countdown,
+   so a pause can't be used as free thinking time. */
+function pauseRun(p){if(!RUN.on||RUN.halt&&!RUN.paused)return;RUN.paused=p;const box=$('#rOver'),st=$('#stage');
+  if(p){st.classList.add('paused');box.innerHTML=`<div class="rcard center"><h3 style="font-size:2rem">Paused</h3><p class="muted" style="margin:0">Score so far: <b>${Math.floor(RUN.score)}</b></p>
+    <p class="muted" style="margin:0;font-size:.9rem">You'll get a new question when you resume.</p>
     <div class="btns"><button class="btn" type="button" id="rRes">Resume</button><button class="btn alt" type="button" id="rQuit">Quit run</button></div></div>`;box.hidden=false;
-    $('#rRes').onclick=()=>pauseRun(false);$('#rQuit').onclick=()=>{RUN.on=false;goHome()};$('#rRes').focus({preventScroll:true})}
-  else{box.hidden=true;RUN.last=performance.now()}}
+    $('#rRes').onclick=()=>pauseRun(false);$('#rQuit').onclick=()=>{RUN.on=false;st.classList.remove('paused');goHome()};$('#rRes').focus({preventScroll:true})}
+  else{box.hidden=true;
+    const g=RUN.gate;if(g&&g.z>0&&!g.hit){RUN.objs=RUN.objs.filter(o=>o!==g);RUN.gate=null}
+    RUN.halt=true;$('#rQ').innerHTML='Get ready…';$('#rQ').className='rq';st.classList.remove('paused');
+    ['3','2','1'].forEach((t,i)=>setTimeout(()=>{if(!RUN.on||RUN.paused)return;toast(t);tone(520,0,.12,'triangle',.08)},i*500));
+    setTimeout(()=>{if(!RUN.on||RUN.paused)return;RUN.halt=false;RUN.last=performance.now();if(!RUN.gate)spawnGate()},1500)}}
 $('#rPause').onclick=()=>pauseRun(!RUN.paused);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&RUN.on&&!RUN.paused&&!RUN.halt)pauseRun(true)});
 /* touch + mouse: swipe to change lane, tap a lane to jump to it */
