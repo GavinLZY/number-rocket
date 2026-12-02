@@ -170,6 +170,14 @@ html.nobg #bg{display:none}
 .install-bar span{flex:1}.install-bar svg{vertical-align:-3px}
 .install-bar .ib-go{margin-left:6px;border:0;border-radius:999px;background:#FFC23D;color:#16233F;font:inherit;font-weight:900;padding:5px 14px;cursor:pointer}
 .install-bar .ib-x{border:0;background:#ffffff22;color:#fff;width:30px;height:30px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex:none}
+.chips .main-chip{border-color:#FFC23D}
+.mainbadge{display:inline-block;margin-left:4px;font-size:.7rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#FFC23D;color:#16233F;vertical-align:1px}
+.run-note{margin:6px 0 0;font-size:.85rem;font-weight:700;color:#D6D9FF;line-height:1.4}
+.run-note b{color:#FFE27A}
+.cb-topic{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cb-topic select{font:inherit;font-weight:800;border:2px solid var(--rule);border-radius:10px;padding:4px 8px;background:var(--paper);color:var(--ink);max-width:100%}
+.cb-badge{font-size:.72rem;font-weight:900;padding:3px 9px;border-radius:999px;background:#FFC23D;color:#16233F}
+.cb-badge.prac{background:var(--sky);color:var(--ink-2)}
 .touch-tip{display:none}
 @media (pointer:coarse){.touch-tip{display:block}.key-tip{display:none}}
 .store-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center;padding:clamp(16px,3vw,24px);border-radius:26px;color:#fff;
@@ -275,7 +283,9 @@ html.nobg #bg{display:none}
 .board li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board li .nm small{display:block;color:var(--ink-2);font-size:.75rem;font-weight:700}
 .board li .sc{font-family:var(--display);font-weight:600;font-size:1.2rem;font-variant-numeric:tabular-nums}
-.board li.me{background:var(--sun);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.board li.me{background:var(--sun)}
+#classPanel2 li.me.new{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+#planetsSec,#bonusSec{scroll-margin-top:12px}
 .board .empty{color:var(--ink-2);font-weight:600;line-height:1.4}
 .cb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .cb-tabs{display:flex;gap:4px;background:var(--sky);padding:3px;border-radius:999px}
@@ -551,7 +561,7 @@ html.nobg #bg{display:none}
         </div>
         <p>Steer your rocket through the gate with the right answer. It starts easy, then gets faster and harder the further you fly. Crash and you must fix your mistake. How high can you score?</p>
         <div class="rank" id="rankBox"></div>
-        <div class="set"><span>Questions from</span><div class="chips" id="runTopics"></div></div>
+        <div class="set"><span>Questions from</span><div class="chips" id="runTopics"></div><p class="run-note" id="runNote"></p></div>
         <div class="go-row"><button class="go" type="button" id="goRun">Launch!</button><button class="alt-go" type="button" id="goHangar">Store</button><span class="best">Your best: <b id="runBest">0</b></span></div>
         <button class="fixbanner" type="button" id="fixBanner" hidden></button>
       </div>
@@ -564,7 +574,7 @@ html.nobg #bg{display:none}
       </div>
     </div>
 
-    <div class="sec-h"><h2>Practice missions</h2><span class="muted">10 questions, earn up to 3 stars</span></div>
+    <div class="sec-h" id="planetsSec"><h2>Practice missions</h2><span class="muted">10 questions, earn up to 3 stars</span></div>
     <div class="panel settings">
       <div class="set"><span>Level</span>
         <div class="seg" id="lvl">
@@ -589,7 +599,7 @@ html.nobg #bg{display:none}
 
     <div class="tiles" id="topicTiles" style="margin-top:14px"></div>
 
-    <div class="sec-h"><h2>Bonus games</h2><span class="muted">Fractions, decimals and percentages are the same numbers</span></div>
+    <div class="sec-h" id="bonusSec"><h2>Bonus games</h2><span class="muted">Fractions, decimals and percentages are the same numbers</span></div>
     <div class="tiles" id="bonusTiles"></div>
 
     <p class="tip">Endless run: <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to steer, <kbd>Space</kbd> to pause. Missions: <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> for next, <kbd>Esc</kbd> to go back.</p>
@@ -654,7 +664,7 @@ html.nobg #bg{display:none}
   <!-- QUICK FIRE -->
   <section id="play" hidden>
     <div class="hud">
-      <button class="back" type="button" data-home>&larr; Planets</button>
+      <button class="back" type="button" data-home="planets">&larr; Planets</button>
       <span class="chip"><span class="dot"></span><span id="hTopic">Fractions</span></span>
       <span class="grow"></span>
       <span class="chip streak" id="hStreak"><svg class="flame" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><b id="hStreakN">0</b></span>
@@ -677,7 +687,7 @@ html.nobg #bg{display:none}
   <!-- MATCH -->
   <section id="match" hidden>
     <div class="hud">
-      <button class="back" type="button" data-home>&larr; Planets</button>
+      <button class="back" type="button" data-home="planets">&larr; Planets</button>
       <span class="chip"><span class="dot" style="background:var(--pink)"></span>Match Up</span>
       <span class="grow"></span>
       <span class="chip">Pairs <b id="mPairs">0/6</b></span>
@@ -691,7 +701,7 @@ html.nobg #bg{display:none}
   <!-- LINE -->
   <section id="line" hidden>
     <div class="hud">
-      <button class="back" type="button" data-home>&larr; Planets</button>
+      <button class="back" type="button" data-home="planets">&larr; Planets</button>
       <span class="chip"><span class="dot" style="background:var(--blue)"></span>Number Line Drop</span>
       <span class="grow"></span>
       <span class="chip">Round <b id="lRound">1/8</b></span>
@@ -727,10 +737,7 @@ html.nobg #bg{display:none}
 
   <section class="sh-sec">
     <h3>Endless run</h3>
-    <div class="sh-row col"><span>Game speed <small>Relaxed gives more time to read each question</small></span>
-      <div class="seg" id="paceSeg"><button type="button" id="pc-relaxed" data-v="relaxed">Relaxed</button><button type="button" id="pc-normal" data-v="normal">Normal</button><button type="button" id="pc-fast" data-v="fast">Fast</button></div></div>
-    <div class="sh-row col"><span>Lives per run</span>
-      <div class="seg" id="livesSeg"><button type="button" id="lf-3" data-v="3">3 lives</button><button type="button" id="lf-5" data-v="5">5 lives</button></div></div>
+    <p class="sh-note">Every run starts the same for everyone: 3 lives and the same speed, getting faster as you go.</p>
     <div class="sh-row"><span>On-the-spot correction after a crash <small>Off: just flash the right answer and keep going</small></span><button class="sw" type="button" role="switch" id="swCrash" aria-label="Show explanation after a crash"></button></div>
   </section>
 
@@ -1254,12 +1261,10 @@ function tileHTML(t,mode){const b=bestOf(mode,t.id);
   return `<button class="tile" type="button" id="tile-${t.id}" data-go="${mode}" data-topic="${t.id}"><span class="planet" style="--pc:${t.col};--pf:${t.fg||'#fff'}">${t.icon}</span>
   <span><strong class="tt">${t.name}</strong><span class="td">${t.desc}</span>${t.id==='fix'?`<span class="badge-n ${S.mistakes.length?'':'ok'}">${S.mistakes.length?S.mistakes.length+' to fix':'All fixed'}</span>`:`<span class="stars" aria-label="${b?b.stars:0} of 3 stars">${[1,2,3].map(i=>starSVG(b&&b.stars>=i)).join('')}</span>`}</span></button>`}
 function renderHome(){
-  $('#topicTiles').innerHTML=TOPICS.map(t=>tileHTML(t,'quick')).join('');
-  $('#bonusTiles').innerHTML=BONUS.map(t=>tileHTML(t,t.id)).join('');
-  const seg=(sel,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(+(b.dataset.l||b.dataset.v)===+v)));
-  seg('#lvl',S.level);seg('#tmr',S.timer);seg('#exm',S.explainAll);
+  renderPlanets();
   const rt=S.runTopic||'all';
-  $('#runTopics').innerHTML=['all',...RT].map(id=>`<button type="button" id="rt-${id}" data-t="${id}" aria-pressed="${id===rt}">${topicName(id)}</button>`).join('');
+  $('#runTopics').innerHTML=['all',...RT].map(id=>`<button type="button" id="rt-${id}" data-t="${id}" aria-pressed="${id===rt}" class="${id==='all'?'main-chip':''}">${topicName(id)}${id==='all'?' <span class="mainbadge">★ Main</span>':''}</button>`).join('');
+  $('#runNote').innerHTML=rt==='all'?'<b>Main competition:</b> All topics runs go on the main class board and earn <b>+50% stars</b>.':`<b>Practice run:</b> ${topicName(rt)} has its own board. Switch to <b>All topics</b> for the main competition and +50% stars.`;
   const rb=S.best['run-'+rt];$('#runBest').textContent=rb?rb.score:0;
   renderClassPanel($('#classPanel'));
   renderStatus();renderQuests($('#questList'));$('#heroRk').src=skinURL(curSkin());
@@ -1269,12 +1274,17 @@ function renderHome(){
   fb.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#11B386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fix-it Lab: <b>${n}</b> mistake${n===1?'':'s'} waiting. Master them for 60 stars each →</span>`;
   fb.onclick=startFix;
 }
-$('#lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.level=+b.dataset.l;save();renderHome()});
-$('#tmr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.timer=+b.dataset.v;save();renderHome()});
-$('#exm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.explainAll=+b.dataset.v;save();renderHome()});
+$('#lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.level=+b.dataset.l;save();renderPlanets()});
+$('#tmr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.timer=+b.dataset.v;save();renderPlanets()});
+$('#exm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.explainAll=+b.dataset.v;save();renderPlanets()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){const m=t.dataset.go;if(m==='quick')startQuick(t.dataset.topic);else if(m==='fix')startFix();else if(m==='match')startMatch();else if(m==='line')startLine();return}
-  if(e.target.closest('[data-home]'))goHome()});
-function goHome(){stopTimer();clearInterval(M.timer);if(RUN.on){RUN.on=false;cancelAnimationFrame(RUN.raf)}$('#rOver').hidden=true;G=null;renderHome();show('home')}
+  const hb=e.target.closest('[data-home]');if(hb)goHome(hb.dataset.home)});
+/* "← Planets" returns to the planet section you came from, not the top of the page */
+function goHome(to){const mode=G&&G.mode;stopTimer();clearInterval(M.timer);if(RUN.on){RUN.on=false;cancelAnimationFrame(RUN.raf)}$('#rOver').hidden=true;G=null;renderHome();show('home');
+  if(to==='planets'){const el=$(mode==='match'||mode==='line'?'#bonusSec':'#planetsSec');if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:'instant'}))}}
+/* level / timer / explain only change the planet tiles, so only redraw those (keeps the scoreboard still) */
+function renderPlanets(){$('#topicTiles').innerHTML=TOPICS.map(t=>tileHTML(t,'quick')).join('');$('#bonusTiles').innerHTML=BONUS.map(t=>tileHTML(t,t.id)).join('');
+  const seg=(sel,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(+(b.dataset.l||b.dataset.v)===+v)));seg('#lvl',S.level);seg('#tmr',S.timer);seg('#exm',S.explainAll)}
 
 /* ================= Quick Fire ================= */
 let G=null,raf=0;
@@ -1353,7 +1363,7 @@ function results(o){stopTimer();
    <div class="bigstars">${[1,2,3].map(i=>`<span class="pop" style="animation-delay:${.2+i*.25}s;display:inline-block">${starSVG(o.stars>=i)}</span>`).join('')}</div>
    ${o.nb?'<span class="chip" style="color:var(--grape)">New best score!</span>':''}
    <div class="stat-row">${o.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
-   <div class="btns"><button class="btn" type="button" id="againBtn">Play again</button><button class="btn alt" type="button" data-home>Choose a planet</button></div>${o.extra||''}`;
+   <div class="btns"><button class="btn" type="button" id="againBtn">Play again</button><button class="btn alt" type="button" data-home="planets">Choose a planet</button></div>${o.extra||''}`;
   $('#againBtn').onclick=o.again;show('results');
   if(o.stars>=2){setTimeout(()=>{confetti();SFX.win()},500)}else if(o.stars===1)setTimeout(()=>SFX.ok(),500);
   G=null;}
@@ -1474,12 +1484,12 @@ function pj(X,z){const f=DD/(z+DD);return{x:RW/2+X*laneW()*f,y:hor()+(yN()-hor()
 /* Difficulty ramps with the number of gates passed */
 function levelFor(n){return n<6?1:n<12?P([1,1,2]):n<20?2:n<30?P([2,3]):3}
 const PACE={relaxed:1.4,normal:1,fast:.8};
-function travelTime(n,q){return (Math.max(4.2,9.5-.2*n)+(q.long?1.6:0)+(q.vis&&q.vis.t==='lens'?1:0))*(PACE[S.pace]||1)}
+function travelTime(n,q){return (Math.max(4.2,9.5-.2*n)+(q.long?1.6:0)+(q.vis&&q.vis.t==='lens'?1:0))}
 function topicName(id){return id==='all'?'All topics':T(id).name}
 
 function startRun(){
   sizeFx();show('run');sizeRun();
-  Object.assign(RUN,{on:true,paused:false,halt:true,lane:1,px:0,lives:+S.lives||3,maxLives:+S.lives||3,score:0,dist:0,n:0,correct:0,streak:0,bestStreak:0,mult:1,tier:1,lvl:1,shield:false,
+  Object.assign(RUN,{on:true,paused:false,halt:true,lane:1,px:0,lives:3,maxLives:3,score:0,dist:0,n:0,correct:0,streak:0,bestStreak:0,mult:1,tier:1,lvl:1,shield:false,
     starsGot:0,objs:[],gate:null,t:0,v:ZF/9.5,last:performance.now(),log:[],topic:S.runTopic||'all',wobble:0,
     pw:{magnet:0,double:0,slow:0},puffs:[],revived:false,fixedSpot:0,beat:false,_pw:'',scroll:0,fxs:[],shGates:0,seen:new Set()});$('#stage').classList.remove('paused');
   RUN.shield=S.up.shield>=1;
@@ -1745,35 +1755,40 @@ function runOver(){
   RUN.on=false;cancelAnimationFrame(RUN.raf);
   const sc=Math.floor(RUN.score),key='run-'+RUN.topic,prev=S.best[key]?S.best[key].score:0,nb=sc>prev;
   if(nb)S.best[key]={score:sc,stars:0};save();SFX.win();
-  addStars(RUN.starsGot);addXP(sc/10);track('score',sc);markPlayed();
-  const qual=sc>0&&(S.board.length<10||sc>S.board[S.board.length-1].s),cloud=CB.state!=='off';CB.afterJoin=null;
+  const main=RUN.topic==='all',bank=Math.round(RUN.starsGot*(main?1.5:1));
+  addStars(bank);addXP(sc/10);track('score',sc);markPlayed();
+  const mine=S.board.filter(b=>entryTp(b)===RUN.topic);
+  const qual=sc>0&&(mine.length<10||sc>Math.min(...mine.map(b=>b.s))),cloud=CB.state!=='off';CB.afterJoin=null;
   const miss=RUN.log.filter(l=>!l.ok);
-  $('#resBody').innerHTML=`<span class="prompt">Endless run · ${topicName(RUN.topic)}</span><h2>${nb?'New high score!':'Run over'}</h2>
+  $('#resBody').innerHTML=`<span class="prompt">${main?'★ Main competition · All topics':'Practice run · '+topicName(RUN.topic)}</span><h2>${nb?'New high score!':'Run over'}</h2>
     <div class="score-hero" id="bigScore">0</div>
     ${prev&&!nb?`<span class="muted">Your best is ${prev}. Can you beat it?</span>`:''}
-    <div class="stat-row"><div class="stat"><b>${RUN.correct}</b><span>Gates cleared</span></div><div class="stat"><b>${RUN.bestStreak}</b><span>Best streak</span></div><div class="stat"><b>${RUN.tier}</b><span>Top speed</span></div><div class="stat"><b>+${RUN.starsGot}</b><span>Stars to bank</span></div><div class="stat"><b>${RUN.fixedSpot}</b><span>Fixed on the spot</span></div></div>
+    <div class="stat-row"><div class="stat"><b>${RUN.correct}</b><span>Gates cleared</span></div><div class="stat"><b>${RUN.bestStreak}</b><span>Best streak</span></div><div class="stat"><b>${RUN.tier}</b><span>Top speed</span></div><div class="stat"><b>+${bank}</b><span>Stars to bank${main&&RUN.starsGot?' (+50%)':''}</span></div><div class="stat"><b>${RUN.fixedSpot}</b><span>Fixed on the spot</span></div></div>
     <div id="cbPosted"></div>
     ${qual&&!cloud?`<form class="namebox" id="nameForm"><label for="pName">Hall of Fame! Your name:</label><input id="pName" maxlength="14" autocomplete="off" placeholder="Name or initials"><button class="btn" type="submit">Save</button></form>`:''}
     <div class="btns"><button class="btn" type="button" id="againBtn">Run again</button>${S.mistakes.length?`<button class="btn alt" type="button" id="toFix">Fix-it Lab (${S.mistakes.length})</button>`:''}<button class="btn alt" type="button" data-home>Home</button></div>
     <div class="board quests" style="width:min(100%,460px)"><h2>Today's missions</h2><div class="qlist" id="questList2"></div></div>
     <div class="board" id="classPanel2"></div>
     ${miss.length?`<div class="review"><h3>Learn from your crashes</h3>${miss.map(l=>`<div class="rv no"><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span><span>${fx(l.q)} <span class="yours">(you chose ${fx(l.your)})</span><span class="ex">${fx(l.exp)}</span></span><span class="cor">${fx(l.a)}</span></div>`).join('')}</div>`:''}`;
-  const tn=topicName(RUN.topic),addLocal=n=>{if(!qual)return;const entry={n,s:sc,t:tn,id:Date.now()};
-    S.board.push(entry);S.board.sort((x,y)=>y.s-x.s);S.board=S.board.slice(0,10);save();$('#classPanel2')._hi=entry.id};
+  const tn=topicName(RUN.topic),tp=RUN.topic,addLocal=n=>{if(!qual)return;const entry={n,s:sc,t:tn,tp,id:Date.now()};
+    S.board.push(entry);S.board.sort((x,y)=>y.s-x.s);const cnt={};S.board=S.board.filter(b=>{const k=entryTp(b);cnt[k]=(cnt[k]||0)+1;return cnt[k]<=10});save();$('#classPanel2')._hi=entry.id};
+  $('#classPanel2')._tp=tp;
   show('results');renderClassPanel($('#classPanel2'));countTo($('#bigScore'),sc);renderQuests($('#questList2'));setTimeout(()=>renderQuests($('#questList2')),900);
   $('#againBtn').onclick=startRun;if($('#toFix'))$('#toFix').onclick=startFix;
-  if(cloud){const post=()=>{addLocal(S.pilot.n);postScore(sc,tn).then(r=>{const el=$('#cbPosted');if(!el||r==='err')return;
-        const rows=boardRows('week'),i=rows.findIndex(x=>x.id===CB.me);
-        el.innerHTML=i>=0?`<span class="cb-posted">Class board this week: you are #${i+1} of ${rows.length}</span>`:''});renderClassPanel($('#classPanel2'))};
+  if(cloud){const post=()=>{addLocal(S.pilot.n);$('#classPanel2')._pop=1;postScore(sc,tp).then(r=>{const el=$('#cbPosted');if(!el||r==='err')return;
+        const rows=boardRows('week',tp),i=rows.findIndex(x=>x.id===CB.me);
+        el.innerHTML=i>=0?`<span class="cb-posted">${main?'Main board':tn+' board'} this week: you are #${i+1} of ${rows.length}</span>`:''});renderClassPanel($('#classPanel2'))};
     if(S.pilot)post();else CB.afterJoin=post}
   else if(qual){const f=$('#nameForm');setTimeout(()=>$('#pName').focus({preventScroll:true}),300);
     f.onsubmit=e=>{e.preventDefault();addLocal(cleanName($('#pName').value)||'Rocket pilot');f.remove();renderClassPanel($('#classPanel2'))}}
   if(nb||qual)setTimeout(confetti,400);
   G=null;
 }
-function renderBoard(el,hi){if(!el)return;
-  if(!S.board.length){el.innerHTML='<li class="empty" style="display:block;background:none;padding:0">No scores yet. Launch a run and be the first name up here!</li>';return}
-  el.innerHTML=S.board.slice(0,el.id==='boardList'?7:10).map((b,i)=>`<li class="${b.id===hi?'me':''}"><span class="rk">${i+1}</span><span class="nm">${b.n.replace(/[<>&"]/g,'')}<small>${b.t}</small></span><span class="sc">${b.s}</span></li>`).join('')}
+/* local Hall of Fame keeps the top 10 per topic board */
+const entryTp=b=>b.tp||BOARD_TPS.find(t=>topicName(t)===b.t)||'all';
+function renderBoard(el,hi,tp='all'){if(!el)return;const list=S.board.filter(b=>entryTp(b)===tp);
+  if(!list.length){el.innerHTML='<li class="empty" style="display:block;background:none;padding:0">No scores yet. Launch a run and be the first name up here!</li>';return}
+  el.innerHTML=list.slice(0,10).map((b,i)=>`<li class="${b.id===hi?'me':''}"><span class="rk">${i+1}</span><span class="nm">${b.n.replace(/[<>&"]/g,'')}<small>${b.t}</small></span><span class="sc">${b.s}</span></li>`).join('')}
 /* ================= class board (shared across devices) ================= */
 /* One doc per student at scores/<viewer id>: {n name, c class, s all-time best, t topic, wk week key, ws week best, at}.
    Everyone reads; each student writes only their own doc; the teacher (owner/editor) can remove any. */
@@ -1789,8 +1804,11 @@ const hasGsr=()=>!!(window.google&&google.script&&google.script.run);
 function apiGet(params){return fetch(SCORE_API+'?'+new URLSearchParams(params),{redirect:'follow'}).then(r=>r.json()).then(j=>{if(!j||j.error)throw new Error(j&&j.error||'bad reply');return j})}
 const gas=(fn,...a)=>hasGsr()?new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a))
   :apiGet(fn==='getBoard'?{action:'board',tok:a[0]}:{action:'post',tok:a[0],n:a[1],s:String(a[2]),t:a[3]||''});
+/* Each row is one player's scores on one topic board: {id player, tp topic id, n, s all-time best, wk, ws week best}. */
+const BOARD_TPS=['all','add','times','neg','frac','dec','pct','fdp'];
+const okTp=t=>BOARD_TPS.includes(t)?t:'all';
 function sheetApply(res){if(!res||!Array.isArray(res.rows))return;CB.wk=String(res.wk||'');
-  CB.rows=res.rows.map(r=>({id:r.me?'me':String(r.id),n:cleanName(r.n)||'Pilot',s:+r.s||0,t:String(r.t||''),wk:String(r.wk||''),ws:+r.ws||0}));
+  CB.rows=res.rows.map(r=>({id:r.me?'me':String(r.pid||r.id),tp:okTp(String(r.tp||'all')),n:cleanName(r.n)||'Pilot',s:+r.s||0,wk:String(r.wk||''),ws:+r.ws||0}));
   const mine=CB.rows.find(r=>r.id==='me');if(mine&&!S.pilot){S.pilot={n:mine.n};save()}
   CB.state='live';refreshBoards()}
 function initSheetBoard(){
@@ -1810,7 +1828,9 @@ async function initClassBoard(){
   CB.db=db;CB.user=u;try{CB.teacher=await u.canEdit()}catch(e){}
   const timer=setTimeout(()=>{if(CB.state==='loading'){CB.state='slow';refreshBoards()}},10000);
   db.collection('scores').limit(1000).onSnapshot(snap=>{
-    CB.rows=snap.docs.filter(d=>d.exists).map(d=>{const b=d.data()||{};return{id:d.id,n:cleanName(b.n)||'Pilot',s:+b.s||0,t:String(b.t||''),wk:String(b.wk||''),ws:+b.ws||0}});
+    CB.rows=[];for(const d of snap.docs){if(!d.exists)continue;const b=d.data()||{},n=cleanName(b.n)||'Pilot';
+      if(b.b&&typeof b.b==='object'){for(const [tp,v] of Object.entries(b.b))if(BOARD_TPS.includes(tp)&&v)CB.rows.push({id:d.id,tp,n,s:+v.s||0,wk:String(v.wk||''),ws:+v.ws||0})}
+      else CB.rows.push({id:d.id,tp:'all',n,s:+b.s||0,wk:String(b.wk||''),ws:+b.ws||0})}
     if(!snap.metadata.fromCache){clearTimeout(timer);CB.state='live'}else if(CB.state!=='live')CB.state='cached';
     const mine=CB.rows.find(r=>r.id===CB.me);
     if(mine&&!S.pilot){S.pilot={n:mine.n};save()}
@@ -1818,29 +1838,30 @@ async function initClassBoard(){
     refreshBoards();
   },()=>{clearTimeout(timer);CB.state='error';refreshBoards()});
 }
-function loadNames(){const ids=CB.rows.map(r=>r.id).filter(id=>!(id in CB.names));if(!ids.length)return;
+function loadNames(){const ids=[...new Set(CB.rows.map(r=>r.id))].filter(id=>!(id in CB.names));if(!ids.length)return;
   CB.user.profiles(ids).then(ps=>{ids.forEach(id=>CB.names[id]=(ps&&ps[id]&&ps[id].name)||'');refreshBoards()}).catch(()=>{})}
-function postScore(sc,topic){
+function postScore(sc,tp){tp=okTp(tp);
   if(!CB.db||!S.pilot)return Promise.resolve('none');
-  const wk=weekKey(),mine=CB.rows.find(r=>r.id===CB.me)||{s:0,ws:0,wk:'',t:''};
-  const best=Math.max(mine.s,sc),ws=mine.wk===wk?Math.max(mine.ws,sc):sc;
-  if(mine.n===S.pilot.n&&best===mine.s&&mine.wk===wk&&ws===mine.ws)return Promise.resolve('same');
-  const body={n:S.pilot.n,s:best,t:sc>mine.s?topic:mine.t,wk,ws,at:Date.now()};
+  const wk=weekKey(),old=CB.rows.find(r=>r.id===CB.me&&r.tp===tp),mine=old||{s:0,ws:0,wk:''};
+  const best=Math.max(mine.s,sc),ws=mine.wk===wk?Math.max(mine.ws,sc):sc,renamed=CB.rows.some(r=>r.id===CB.me&&r.n!==S.pilot.n);
+  if(old&&!renamed&&best===mine.s&&mine.wk===wk&&ws===mine.ws)return Promise.resolve('same');
   /* show it straight away, then save */
-  const i=CB.rows.findIndex(r=>r.id===CB.me),prev=i>=0?CB.rows[i]:null,row={id:CB.me,...body};if(i>=0)CB.rows[i]=row;else CB.rows.push(row);refreshBoards();
-  const send=CB.mode==='sheet'?()=>gas('postScore',S.tok,S.pilot.n,sc,topic).then(sheetApply):()=>CB.db.doc('scores/'+CB.me).set(body);
-  return CB.q=CB.q.then(send).then(()=>{CB.writeErr='';return 'ok'},e=>{CB.writeErr=(e&&e.code)||'error';
-    CB.rows=CB.rows.filter(r=>r!==row);if(prev)CB.rows.push(prev);refreshBoards();return 'err'});
+  const before=CB.rows;CB.rows=CB.rows.filter(r=>!(r.id===CB.me&&r.tp===tp)).map(r=>r.id===CB.me?{...r,n:S.pilot.n}:r);
+  CB.rows.push({id:CB.me,tp,n:S.pilot.n,s:best,wk,ws});refreshBoards();
+  const b={};CB.rows.filter(r=>r.id===CB.me).forEach(r=>b[r.tp]={s:r.s,wk:r.wk,ws:r.ws});
+  const send=CB.mode==='sheet'?()=>gas('postScore',S.tok,S.pilot.n,sc,tp).then(sheetApply):()=>CB.db.doc('scores/'+CB.me).set({n:S.pilot.n,b,at:Date.now()});
+  return CB.q=CB.q.then(send).then(()=>{CB.writeErr='';return 'ok'},e=>{CB.writeErr=(e&&e.code)||'error';CB.rows=before;refreshBoards();return 'err'});
 }
-function boardRows(tab){const wk=CB.wk||weekKey();
-  return CB.rows.filter(r=>tab==='all'||r.wk===wk)
+function boardRows(tab,tp='all'){const wk=CB.wk||weekKey();
+  return CB.rows.filter(r=>r.tp===tp&&(tab==='all'||r.wk===wk))
     .map(r=>({...r,v:tab==='all'?r.s:r.ws})).filter(r=>r.v>0||r.id===CB.me).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n))}
 function refreshBoards(){['#classPanel','#classPanel2'].forEach(s=>{const el=$(s);if(!el)return;
   if(el.contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName)){el._stale=1;return}renderClassPanel(el)})}
 function renderClassPanel(el){if(!el)return;el._stale=0;
-  const cloud=CB.state!=='off',tab=cloud?S.cbTab:'device',small=el.id==='classPanel';
+  const cloud=CB.state!=='off',tab=cloud?S.cbTab:'device',small=el.id==='classPanel',tp=okTp(el._tp||'all');
   let h=`<div class="cb-head"><h2>${tab==='device'?'Hall of Fame':'Class board'}</h2>${cloud?`<div class="cb-tabs" role="group" aria-label="Which scores">${[['week','This week'],['all','All time'],['device','This device']].map(([k,l])=>`<button type="button" data-cbtab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>`:''}</div>`;
-  if(tab==='device'){el.innerHTML=h+'<ol></ol>';renderBoard(el.querySelector('ol'),el._hi);return}
+  h+=`<div class="cb-topic"><select data-cbtopic aria-label="Which leaderboard">${BOARD_TPS.map(t=>`<option value="${t}"${t===tp?' selected':''}>${t==='all'?'★ All topics (main board)':topicName(t)+' (practice board)'}</option>`).join('')}</select>${tp==='all'?'<span class="cb-badge">Main competition</span>':'<span class="cb-badge prac">Practice board</span>'}</div>`;
+  if(tab==='device'){el.innerHTML=h+'<ol></ol>';renderBoard(el.querySelector('ol'),el._hi,tp);return}
   if(!S.pilot||CB.editing){const p=S.pilot||{n:''};
     h+=`<p class="cb-note">${S.pilot?'Change your pilot name.':'Join the class board. Use a first name or nickname your teacher will recognise.'}</p>
       <form class="cb-join" data-cbjoin><input name="n" maxlength="14" autocomplete="off" placeholder="Pilot name" aria-label="Pilot name" required value="${escH(p.n)}"><button class="btn" type="submit">${S.pilot?'Save':'Join'}</button></form>`}
@@ -1850,13 +1871,14 @@ function renderClassPanel(el){if(!el)return;el._stale=0;
   else if(CB.state==='slow')h+='<p class="cb-note">Can\'t reach the class board yet. Scores will appear once it connects.</p>';
   else if(CB.state==='error')h+='<p class="cb-note">The class board isn\'t available right now. Your scores are still saved on this device.</p>';
   if(CB.writeErr)h+=CB.mode==='sheet'?'<p class="cb-note"><b>Your last score couldn\'t be posted.</b> Check the internet connection. Your next run will post as normal.</p>':'<p class="cb-note"><b>Your score couldn\'t be posted.</b> Ask your teacher to share the game with you as a Contributor, then reopen it.</p>';
-  const rows=boardRows(tab),n=small?8:10,top=rows.slice(0,n),meI=rows.findIndex(r=>r.id===CB.me);
+  const rows=boardRows(tab,tp),n=small?8:10,top=rows.slice(0,n),meI=rows.findIndex(r=>r.id===CB.me);
   if(!rows.length&&CB.state!=='loading')h+=`<ol><li class="empty" style="display:block;background:none;padding:0">${tab==='week'?'No scores yet this week. Launch a run to take first place!':'No scores yet. Launch a run to be first!'}</li></ol>`;
   else h+='<ol>'+top.map((r,i)=>{const acct=CB.teacher&&CB.names[r.id]&&CB.names[r.id]!==r.n?` · ${escH(CB.names[r.id])}`:'';
-    return `<li class="cb${r.id===CB.me?' me':''}"><span class="rk">${i+1}</span><span class="nm">${escH(r.n)}<small>${r.t&&tab==='all'?escH(r.t):tab==='week'?'This week':''}${acct}</small></span><span class="sc">${r.v}</span>${CB.teacher?`<button type="button" class="x${CB.armed===r.id?' armed':''}" data-cbdel="${escH(r.id)}" aria-label="Remove ${escH(r.n)} from the board">${CB.armed===r.id?'Remove?':'×'}</button>`:'<span></span>'}</li>`}).join('')+'</ol>';
+    return `<li class="cb${r.id===CB.me?' me'+(el._pop?' new':''):''}"><span class="rk">${i+1}</span><span class="nm">${escH(r.n)}<small>${tab==='week'?'This week':'All time'}${acct}</small></span><span class="sc">${r.v}</span>${CB.teacher?`<button type="button" class="x${CB.armed===r.id?' armed':''}" data-cbdel="${escH(r.id)}" aria-label="Remove ${escH(r.n)} from the board">${CB.armed===r.id?'Remove?':'×'}</button>`:'<span></span>'}</li>`}).join('')+'</ol>';
   if(meI>=n)h+=`<p class="cb-me">You are <b>#${meI+1}</b> with ${rows[meI].v}. ${rows[meI-1].v-rows[meI].v+1} more points to pass ${escH(rows[meI-1].n)}!</p>`;
-  if(CB.teacher)h+='<p class="cb-note">Teacher view: you see each player\'s account name and can remove entries with ×.</p>';
-  el.innerHTML=h}
+  if(CB.teacher)h+='<p class="cb-note">Teacher view: you see each player\'s account name and can remove entries with × (removes that player from every board).</p>';
+  el.innerHTML=h;el._pop=0}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-cbtopic]');if(!s)return;const p=s.closest('.board');if(!p)return;p._tp=s.value;s.blur();CB.armed=null;renderClassPanel(p)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-cbtab],[data-cbedit],[data-cbdel]');if(!t)return;
   if(t.dataset.cbtab){S.cbTab=t.dataset.cbtab;save();CB.armed=null;refreshBoards();return}
   if('cbedit' in t.dataset){CB.editing=true;refreshBoards();const i=$$('[data-cbjoin] input').find(x=>x.offsetParent);if(i)i.focus();return}
@@ -2003,18 +2025,19 @@ const TRAILS=[
 /* Trophy rockets: earned, never bought. Each has one or more goals; all must be met. */
 const ULTRA_SCORE=60000;
 const threeStar=L=>TOPICS.filter(t=>((S.best[`quick-${t.id}-${L}`]||{}).stars||0)>=3).length;
-const runBestAll=()=>Math.max(0,...Object.keys(S.best).filter(k=>k.startsWith('run-')).map(k=>+(S.best[k]||{}).score||0));
+/* score trophies only count the main competition: All topics runs */
+const runBestAll=()=>+((S.best['run-all']||{}).score)||0;
 const TROPHY=[
   {id:'starter3',name:'Starter Star',body:'#FFF8E1',trim:'#11B386',win:'#FFC23D',base:'#0A8664',goals:[{t:'3 stars on every Starter mission',p:()=>threeStar(1),n:8}]},
   {id:'streak7',name:'Flame Keeper',body:'#FFF1E0',trim:'#FF5A1F',win:'#FFC23D',base:'#C2361B',goals:[{t:'Play 7 days in a row',p:()=>Math.max(S.bestDays||0,S.dayStreak||0),n:7}]},
   {id:'mission10',name:'Mission Cadet',body:'#FFFFFF',trim:'#FF8636',win:'#11B386',base:'#2B8BE6',goals:[{t:'Complete 10 daily missions',p:()=>S.missionsDone||0,n:10}]},
   {id:'explorer3',name:'Explorer Ace',body:'#E3F2FF',trim:'#2B8BE6',win:'#FFC23D',base:'#6B53EE',goals:[{t:'3 stars on every Explorer mission',p:()=>threeStar(2),n:8}]},
   {id:'fix25',name:'Fix-it Hero',body:'#E8FFF6',trim:'#0A8664',win:'#FF7AC6',base:'#16233F',goals:[{t:'Master 25 mistakes in the Fix-it Lab',p:()=>S.fixedTotal||0,n:25}]},
-  {id:'run10k',name:'Comet Chaser',body:'#DDF6FF',trim:'#00A3D9',win:'#FFE27A',base:'#FF5A5F',goals:[{t:'Score 25,000 in one endless run',p:runBestAll,n:25000}]},
+  {id:'run10k',name:'Comet Chaser',body:'#DDF6FF',trim:'#00A3D9',win:'#FFE27A',base:'#FF5A5F',goals:[{t:'Score 25,000 in one All topics run',p:runBestAll,n:25000}]},
   {id:'master3',name:'Master Mind',body:'#2B1D52',trim:'#FFC23D',win:'#E0509A',base:'#FF8636',goals:[{t:'3 stars on every Master mission',p:()=>threeStar(3),n:8}]},
   {id:'mission50',name:'Mission Commander',body:'#16233F',trim:'#11E0A0',win:'#FFC23D',base:'#FF5A5F',goals:[{t:'Complete 50 daily missions',p:()=>S.missionsDone||0,n:50}]},
   {id:'infinity',name:'Infinity Nova',ultra:true,body:'#2A1B5E',trim:'#FFD966',win:'#FF7AC6',base:'#5CE1FF',
-    goals:[{t:'3 stars on all 24 practice missions (every topic, every level)',p:()=>threeStar(1)+threeStar(2)+threeStar(3),n:24},{t:`Score ${ULTRA_SCORE.toLocaleString()} in one endless run`,p:runBestAll,n:ULTRA_SCORE}]}];
+    goals:[{t:'3 stars on all 24 practice missions (every topic, every level)',p:()=>threeStar(1)+threeStar(2)+threeStar(3),n:24},{t:`Score ${ULTRA_SCORE.toLocaleString()} in one All topics run`,p:runBestAll,n:ULTRA_SCORE}]}];
 const ALLSKINS=SKINS.concat(TROPHY);
 const goalMet=s=>s.goals.every(g=>g.p()>=g.n);
 let unlockQ=0;
@@ -2091,8 +2114,6 @@ function applySettings(){
   sw('#swSfx',S.sound);sw('#swMusic',S.music);sw('#swTick',S.ticks);sw('#swCrash',S.crashCard);sw('#swFx',S.fx);sw('#swBg',S.bgNums);sw('#swBig',S.big);
   [['#volMaster','vol'],['#volSfx','sfxVol'],['#volMusic','musVol']].forEach(([id,k])=>{$(id).value=S[k];$(id+'Out').textContent=S[k]});
   $('#volSfx').disabled=!S.sound;$('#volMusic').disabled=!S.music;
-  $$('#paceSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.pace)));
-  $$('#livesSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+S.lives)));
   applyVol();if(S.music&&!S.muted)startMusic();else stopMusic();
 }
 function setS(k,v){S[k]=v;save();applySettings()}
@@ -2108,8 +2129,6 @@ Object.entries(toggles).forEach(([id,k])=>$(id).onclick=()=>{setS(k,S[k]?0:1);if
 [['#volMaster','vol'],['#volSfx','sfxVol'],['#volMusic','musVol']].forEach(([id,k])=>{
   $(id).addEventListener('input',e=>{S[k]=+e.target.value;$(id+'Out').textContent=S[k];applyVol()});
   $(id).addEventListener('change',()=>{save();if(k!=='musVol')SFX.ok()})});
-$('#paceSeg').onclick=e=>{const b=e.target.closest('button');if(b)setS('pace',b.dataset.v)};
-$('#livesSeg').onclick=e=>{const b=e.target.closest('button');if(b)setS('lives',+b.dataset.v)};
 $('#testSnd').onclick=()=>{if(S.muted)setS('muted',0);if(!S.sound)setS('sound',1);SFX.win()};
 $('#fsBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('#fsBtn').textContent='Full screen is not available here'}};
 document.addEventListener('fullscreenchange',()=>{$('#fsBtn').textContent=document.fullscreenElement?'Exit full screen':'Full screen';setTimeout(()=>{sizeFx();sizeBg();if(!$('#run').hidden)sizeRun()},120)});
