@@ -142,6 +142,57 @@ html.nobg #bg{display:none}
 .rank-top b{color:#fff;font-family:var(--display);font-size:1.15rem;font-weight:600}
 .rank .bar{height:10px;border-radius:5px;background:#ffffff22;overflow:hidden}
 .rank .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--orange));border-radius:5px}
+/* ---------- Rank badges: each rank looks rarer than the last ---------- */
+.rkb{position:relative;display:inline-flex;align-items:center;gap:5px;overflow:hidden;isolation:isolate;font-family:var(--display);font-weight:700;letter-spacing:.02em;
+  font-size:.95rem;line-height:1;padding:6px 13px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.rkb .ri{font-size:.95em}
+/* Cadet: plain white */
+.rkb.rk0{background:#fff;color:#2A3350;border:2px solid #D5DBEE}
+/* Pilot: wood */
+.rkb.rk1{color:#FFF1D6;text-shadow:0 1px 0 #3B220C;border:2px solid #5A3614;
+  background:radial-gradient(ellipse 60% 18% at 30% 40%,#ffffff18,transparent 70%),
+    repeating-linear-gradient(176deg,#8A5528 0 3px,#9B6331 3px 5px,#7D4A21 5px 9px,#A56B37 9px 11px,#83502A 11px 15px),#8A5528;
+  box-shadow:inset 0 1px 0 #D9A06A,inset 0 -2px 0 #4A2B10}
+/* Captain: polished bronze */
+.rkb.rk2{color:#3A1E06;border:2px solid #8A5323;
+  background:linear-gradient(160deg,#9A5B26 0%,#E3A066 30%,#FFD7A8 46%,#C98243 58%,#8E4F1D 100%);box-shadow:inset 0 1px 0 #FFE2C2,0 0 0 1px #00000010}
+/* Commander: chrome silver with a sweeping shine */
+.rkb.rk3{color:#1E2533;border:2px solid #7C889E;
+  background:linear-gradient(160deg,#8F9BB0 0%,#E9EEF6 32%,#FFFFFF 46%,#B5BFCF 60%,#76839A 100%);box-shadow:inset 0 1px 0 #fff,0 0 10px #B9C6DD88}
+/* Admiral: glowing gold with sparkles */
+.rkb.rk4{color:#4A3000;border:2px solid #B98A00;text-shadow:0 1px 0 #FFF3B0;
+  background:linear-gradient(160deg,#C99700 0%,#FFE070 30%,#FFF6C8 46%,#F2C230 60%,#B07F00 100%);box-shadow:inset 0 1px 0 #FFFBE0,0 0 14px #FFC23DAA,0 0 2px #FFC23D;animation:rkglow 2.2s ease-in-out infinite}
+/* Space Legend: animated hologram with twinkling stars */
+.rkb.rk5{color:#fff;border:2px solid #ffffffaa;text-shadow:0 0 8px #fff,0 0 2px #6B53EE;
+  background:conic-gradient(from var(--ang,0deg),#FF5A5F,#FFC23D,#11E0A0,#5CE1FF,#6B53EE,#E0509A,#FF5A5F);
+  box-shadow:0 0 16px #E0509Aaa,0 0 28px #5CE1FF77;animation:holo 3s linear infinite,rkglow 1.6s ease-in-out infinite}
+.rkb.rk5::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;
+  background:radial-gradient(1.5px 1.5px at 15% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 65%,#fff,transparent),radial-gradient(2px 2px at 45% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 80%,#fff,transparent),#1A124040;
+  animation:twinkle 1.4s ease-in-out infinite alternate}
+/* moving shine on the metal ranks */
+.rkb.rk3::after,.rkb.rk4::after,.rkb.rk5::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,#ffffffcc,transparent);animation:rkshine 2.8s ease-in-out infinite}
+.rkb.rk4::after{animation-duration:2.2s}.rkb.rk5::after{animation-duration:1.8s;background:linear-gradient(90deg,transparent,#ffffff,transparent)}
+@keyframes rkshine{0%,35%{left:-60%}75%,100%{left:130%}}
+@keyframes rkglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.15)}}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+.rkb.big{font-size:1.15rem;padding:8px 16px}
+@media (prefers-reduced-motion:reduce){.rkb,.rkb::before,.rkb::after{animation:none!important}}
+/* ---------- Pilot card on home ---------- */
+.pcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit;width:100%;
+  transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-2px)}
+.pc-rk{width:76px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,var(--rc,#5CE1FF55),transparent 70%),linear-gradient(160deg,#141A4A,#2A1C6E);box-shadow:0 0 0 3px var(--rc2,#ffffff)}
+.pc-rk img{width:74%;filter:drop-shadow(0 4px 6px #0007)}
+.pc-id{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.pc-id .pc-name{max-width:100%}
+.pc-name{font-family:var(--display);font-weight:700;font-size:1.35rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-xp{grid-column:1/-1;display:grid;gap:4px}
+.pc-xp .bar{height:9px;border-radius:99px;background:var(--sky);overflow:hidden}.pc-xp .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFC23D,#FF8636)}
+.pc-xp small{font-weight:800;color:var(--ink-2);font-size:.8rem}
+.pc-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pc-stats div{background:var(--sky);border-radius:12px;padding:7px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.pc-stats b{font-family:var(--display);font-size:1.05rem;font-weight:600}.pc-stats span{font-size:.68rem;font-weight:800;color:var(--ink-2)}
+.pc-go{grid-column:1/-1;font-weight:900;color:var(--grape,#6B53EE);font-size:.9rem;text-align:right}
 .alt-go{border:2px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:16px;padding:12px 18px;font-weight:900}
 .alt-go:hover{background:#ffffff26}
 .fixbanner{display:flex;align-items:center;gap:10px;background:#11B38630;border:2px solid #11B386;color:#fff;border-radius:16px;padding:10px 14px;font-weight:800;text-align:left}
@@ -176,8 +227,40 @@ html.nobg #bg{display:none}
 .run-note b{color:#FFE27A}
 .cb-topic{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .cb-topic select{font:inherit;font-weight:800;border:2px solid var(--rule);border-radius:10px;padding:4px 8px;background:var(--paper);color:var(--ink);max-width:100%}
+.cb-champ{font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:12px;background:linear-gradient(90deg,#FFF3C4,#FFE7A0);color:#5A4300}
 .cb-badge{font-size:.72rem;font-weight:900;padding:3px 9px;border-radius:999px;background:#FFC23D;color:#16233F}
 .cb-badge.prac{background:var(--sky);color:var(--ink-2)}
+#profBody{display:flex;flex-direction:column;gap:16px}
+.pf-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,3vw,26px);align-items:center;padding:clamp(16px,3vw,24px);border-radius:26px;color:#fff;
+  background:radial-gradient(circle at 15% 40%,#6B53EE88,transparent 55%),radial-gradient(circle at 90% 10%,#E0509A55,transparent 50%),linear-gradient(160deg,#0B0E2E,#24196A 60%,#3A1366);box-shadow:0 6px 0 #0D1034}
+.pf-rk{width:clamp(84px,16vw,130px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#5CE1FF44,transparent 70%)}
+.pf-rk img{width:80%;animation:rkhover 2.4s ease-in-out infinite;filter:drop-shadow(0 8px 12px #0008)}
+.pf-id .eyebrow{color:#FFC23D}.pf-id h2{font-size:clamp(1.6rem,4.5vw,2.4rem);margin:2px 0 8px;overflow-wrap:anywhere}
+.pf-rank{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700;color:#D6D9FF}.pf-rank b{color:#FFE27A}
+.pf-badge{background:#FFC23D;color:#16233F;font-weight:900;padding:3px 12px;border-radius:999px}
+.pf-xp{height:12px;border-radius:99px;background:#ffffff22;margin-top:8px;overflow:hidden}.pf-xp i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFC23D,#FF8636)}
+.pf-xpt{color:#BFC4F5;font-weight:700}
+.pf-acc{width:clamp(92px,16vw,124px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#11E0A0 calc(var(--p)*1%),#ffffff22 0)}
+.pf-acc>div{width:78%;aspect-ratio:1;border-radius:50%;background:#1A1550;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pf-acc b{font-family:var(--display);font-size:clamp(1.3rem,3.5vw,1.8rem)}.pf-acc span{font-size:.75rem;font-weight:800;color:#BFC4F5}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,44vw),1fr));gap:12px}
+.pf-tile{background:var(--paper);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--rule);display:flex;flex-direction:column;gap:2px}
+.pf-tile b{font-family:var(--display);font-size:1.5rem;font-weight:600}.pf-tile span{font-weight:800;font-size:.86rem}.pf-tile small{color:var(--ink-2);font-weight:700;font-size:.78rem}
+.pf-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.pf-two h3{margin:0 0 8px;font-size:1.15rem}.pf-side h3:not(:first-child){margin-top:14px}
+.pf-tip{margin:0 0 10px;font-weight:700;color:var(--ink-2);font-size:.9rem;line-height:1.4}.pf-tip b{color:var(--ink)}
+.pf-bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em 3em;gap:8px;align-items:center;font-weight:800;font-size:.86rem;margin:7px 0}
+.pf-track{height:12px;border-radius:99px;background:var(--sky);overflow:hidden}.pf-track i{display:block;height:100%;border-radius:99px}
+.pf-bar b{text-align:right}.pf-bar small{color:var(--ink-2)}
+.pf-best{display:flex;flex-direction:column;gap:4px}.pf-best div{display:flex;justify-content:space-between;padding:5px 10px;border-radius:10px;background:var(--sky);font-weight:800;font-size:.88rem}
+.pf-best div.main{background:#FFF3C4}
+.pf-ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pf-ladder li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;font-weight:800;font-size:.82rem;color:var(--ink-2)}
+.pf-ladder li.done small{color:#0A8664}
+.pf-ladder li.now{background:linear-gradient(90deg,#1A1550,#2E2378);color:#FFE27A;box-shadow:0 0 0 2px #FFC23D}
+.pf-ladder li.later .rkb{opacity:.6;filter:saturate(.7)}
+@media (max-width:720px){.pf-two{grid-template-columns:1fr}.pf-hero{grid-template-columns:auto minmax(0,1fr)}.pf-acc{grid-column:1/-1;justify-self:center}.pf-bar{grid-template-columns:7em minmax(0,1fr) 2.8em 2.6em;font-size:.8rem}}
 .touch-tip{display:none}
 @media (pointer:coarse){.touch-tip{display:block}.key-tip{display:none}}
 .store-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center;padding:clamp(16px,3vw,24px);border-radius:26px;color:#fff;
@@ -211,6 +294,7 @@ html.nobg #bg{display:none}
 .shop-it:not(.lock):hover{transform:translateY(-3px)}
 .shop-it.shake{animation:shake .4s}
 .shop-it.trophy .rar{background:linear-gradient(90deg,#C98A00,#FFC23D)}
+.shop-it.trophy .rar.champ{background:linear-gradient(90deg,#7A1FA2,#E0509A)}
 .shop-it .lockic{position:absolute;font-size:1.6rem;z-index:1;filter:drop-shadow(0 2px 4px #0008)}
 .shop-it.trophy .pv{position:relative}
 .shop-it.trophy.lock{opacity:1}.shop-it.trophy.lock img{filter:grayscale(.75) brightness(.55)}
@@ -566,6 +650,7 @@ html.nobg #bg{display:none}
         <button class="fixbanner" type="button" id="fixBanner" hidden></button>
       </div>
       <div class="side">
+        <button class="panel pcard" type="button" id="pilotCard" aria-label="Open your pilot profile"></button>
         <div class="panel quests">
           <div class="q-h"><h2>Today's missions</h2><span class="muted">New missions every day</span></div>
           <div id="questList" class="qlist"></div>
@@ -714,6 +799,15 @@ html.nobg #bg{display:none}
       <div class="lmsg" id="lMsg">&nbsp;</div>
       <div class="btns"><button class="btn" type="button" id="lNext" hidden>Next number &rarr;</button></div>
     </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" hidden>
+    <div class="hud">
+      <button class="back" type="button" data-home>&larr; Home</button>
+      <span class="chip"><span class="dot" style="background:var(--grape)"></span>Pilot profile</span>
+    </div>
+    <div id="profBody"></div>
   </section>
 
   <!-- RESULTS -->
@@ -1253,7 +1347,7 @@ function drawBg(t){bctx.clearRect(0,0,innerWidth,innerHeight);for(const g of gly
   bctx.globalAlpha=g.a;bctx.fillStyle=g.c;bctx.font=`700 ${g.s}px Fredoka, sans-serif`;bctx.fillText(g.t,g.x+Math.sin(t/1600+g.ph)*10,g.y)}if(!RM)requestAnimationFrame(drawBg)}
 
 /* ================= screens ================= */
-const screens=['home','run','fix','hangar','play','match','line','results'];
+const screens=['home','run','fix','hangar','profile','play','match','line','results'];
 function show(id){screens.forEach(s=>$('#'+s).hidden=s!==id);scrollTo({top:0,behavior:'instant'})}
 const starSVG=(on,cls='')=>`<svg viewBox="0 0 24 24" class="${cls}"><path class="${on?'star-on':'star-off'}" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>`;
 const bestOf=(mode,topic)=>S.best[`${mode}-${topic}-${S.level}`];
@@ -1269,7 +1363,8 @@ function renderHome(){
   renderClassPanel($('#classPanel'));
   renderStatus();renderQuests($('#questList'));$('#heroRk').src=skinURL(curSkin());
   const xp=S.xp||0,ri=rankOf(xp),nx=RANKS[ri+1],pct=nx?Math.round((xp-RANKS[ri][1])/(nx[1]-RANKS[ri][1])*100):100;
-  $('#rankBox').innerHTML=`<div class="rank-top"><span>Rank: <b>${RANKS[ri][0]}</b></span><span>${nx?`${xp} / ${nx[1]} XP to ${nx[0]}`:xp+' XP · top rank!'}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+  renderPilotCard();
+  $('#rankBox').innerHTML=`<div class="rank-top"><span>Rank: ${rankBadge(ri)}</span><span>${nx?`${xp} / ${nx[1]} XP to ${nx[0]}`:xp+' XP · top rank!'}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
   const fb=$('#fixBanner'),n=S.mistakes.length;fb.hidden=!n;
   fb.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#11B386" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fix-it Lab: <b>${n}</b> mistake${n===1?'':'s'} waiting. Master them for 60 stars each →</span>`;
   fb.onclick=startFix;
@@ -1320,7 +1415,7 @@ function startTimer(lim){stopTimer();const bar=$('#tbar');bar.classList.remove('
     if(rem<=0){choose(-1);return}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
 function choose(i){
   if(!G||G.locked)return;G.locked=true;stopTimer();
-  const q=G.q,ok=i>=0&&q.choices[i]===q.a,used=(performance.now()-G.t0)/1000;
+  const q=G.q,ok=i>=0&&q.choices[i]===q.a,used=(performance.now()-G.t0)/1000;recStat(q.topic,ok);
   $$('#choices .ch').forEach((b,j)=>{b.disabled=true;if(q.choices[j]===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');else b.classList.add('dim')});
   const pip=$('#pips').children[G.i];
   if(ok){G.streak++;G.correct++;G.best=Math.max(G.best,G.streak);const mult=G.streak>=6?3:G.streak>=3?2:1;
@@ -1352,7 +1447,7 @@ function showFeedback(ok,timeout){if(!G||G.mode!=='quick')return;const q=G.q,las
 function countTo(el,to){const from=+el.textContent||0,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/500);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function saveBest(mode,topic,stars,score){const k=`${mode}-${topic}-${S.level}`,b=S.best[k];const nb=!b||score>b.score;if(!b||stars>b.stars||score>b.score)S.best[k]={stars:Math.max(stars,b?b.stars:0),score:Math.max(score,b?b.score:0)};save();return nb}
 function finishQuick(){const c=G.correct,stars=c>=9?3:c>=7?2:c>=5?1:0,nb=saveBest('quick',G.topic,stars,G.score);
-  markPlayed();addStars(stars*30);addXP(c*60);if(stars===3)track('practice',1);
+  ST().practice++;markPlayed();addStars(stars*30);addXP(c*60);if(stars===3)track('practice',1);
   const msg=stars===3?'Moon landing!':stars===2?'Great flight!':stars===1?'Lift off!':'Keep training, cadet!';
   const rev=G.log.map(l=>`<div class="rv ${l.ok?'ok':'no'}"><span class="ic">${l.ok?'<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>':'<svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'}</span>
     <span>${fx(l.q)}${l.ok?'':`<br><span class="yours">You said: ${fx(l.your)}</span>`}</span><span class="cor">${fx(l.a)}</span></div>`).join('');
@@ -1576,7 +1671,7 @@ function collide(o){
   if(o.type==='power'){if(o.lane!==lane)return;track('power',1);SFX.streak();const p=pj(o.lane-1,0);pickFx(p.x,p.y-laneW()*.35,laneW()*.2,PW[o.kind].c,'',false);
     if(o.kind==='shield')RUN.shield=true;else RUN.pw[o.kind]=pwTime(o.kind);toast(PW[o.kind].name+'!');hudRun(true);return}
   /* answer gate */
-  const q=o.q,ok=o.opts[lane]===q.a,ci=o.opts.indexOf(q.a);RUN.n++;
+  const q=o.q,ok=o.opts[lane]===q.a,ci=o.opts.indexOf(q.a);RUN.n++;recStat(q.topic,ok);
   const p=pj(ci-1,0),[x,y]=toPage(p.x,p.y-laneW()*.35);
   if(ok){RUN.correct++;RUN.streak++;RUN.bestStreak=Math.max(RUN.bestStreak,RUN.streak);RUN.mult=Math.min(5,1+Math.floor(RUN.streak/3));
     track('gates',1);track('topicGates',1,q.topic);track('streak',RUN.streak);
@@ -1611,7 +1706,7 @@ function reviveCard(){RUN.revived=true;const topic=RUN.topic==='all'?P(RT):RUN.t
     <div class="fixopts" style="width:100%">${q.choices.map((c,i)=>`<button class="ch" type="button" data-i="${i}"><span class="k">${i+1}</span>${fx(c)}</button>`).join('')}</div><div class="fix-tail" style="width:100%"></div></div>`;
   box.hidden=false;SFX.streak();
   const btns=[...box.querySelectorAll('.fixopts .ch')];
-  btns.forEach(b=>b.onclick=()=>{const ok=q.choices[+b.dataset.i]===q.a;btns.forEach(x=>{x.disabled=true;x.classList.add(q.choices[+x.dataset.i]===q.a?'right':x===b?'wrong':'dim')});
+  btns.forEach(b=>b.onclick=()=>{const ok=q.choices[+b.dataset.i]===q.a;recStat(q.topic,ok);btns.forEach(x=>{x.disabled=true;x.classList.add(q.choices[+x.dataset.i]===q.a?'right':x===b?'wrong':'dim')});
     if(ok){SFX.win();RUN.lives=1;hudRun(true);const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,['#11B386','#FFC23D','#fff'],30);setTimeout(()=>{toast('Back in the race!');resumeAfterCrash()},900)}
     else{SFX.bad();addMistake(q,RUN.lvl,'run');RUN.log.push({q:q.q,a:q.a,your:q.choices[+b.dataset.i],ok:false,exp:q.exp});
       setTimeout(()=>{box.querySelector('.fix-tail').innerHTML=`<div class="exp" style="text-align:left">${fx(q.exp)}</div><button class="next" type="button" id="rCont">See my score &rarr;</button>`;$('#rCont').onclick=runOver;$('#rCont').focus({preventScroll:true})},700)}})}
@@ -1756,6 +1851,7 @@ function runOver(){
   const sc=Math.floor(RUN.score),key='run-'+RUN.topic,prev=S.best[key]?S.best[key].score:0,nb=sc>prev;
   if(nb)S.best[key]={score:sc,stars:0};save();SFX.win();
   const main=RUN.topic==='all',bank=Math.round(RUN.starsGot*(main?1.5:1));
+  {const s=ST();s.runs++;s.gates+=RUN.correct;s.bestStreak=Math.max(s.bestStreak,RUN.bestStreak);s.fly+=Math.round(RUN.t)}
   addStars(bank);addXP(sc/10);track('score',sc);markPlayed();
   const mine=S.board.filter(b=>entryTp(b)===RUN.topic);
   const qual=sc>0&&(mine.length<10||sc>Math.min(...mine.map(b=>b.s))),cloud=CB.state!=='off';CB.afterJoin=null;
@@ -1810,7 +1906,18 @@ const okTp=t=>BOARD_TPS.includes(t)?t:'all';
 function sheetApply(res){if(!res||!Array.isArray(res.rows))return;CB.wk=String(res.wk||'');
   CB.rows=res.rows.map(r=>({id:r.me?'me':String(r.pid||r.id),tp:okTp(String(r.tp||'all')),n:cleanName(r.n)||'Pilot',s:+r.s||0,wk:String(r.wk||''),ws:+r.ws||0}));
   const mine=CB.rows.find(r=>r.id==='me');if(mine&&!S.pilot){S.pilot={n:mine.n};save()}
+  CB.champs=Array.isArray(res.champs)?res.champs.map(c=>({wk:String(c.wk||''),id:c.me?'me':String(c.pid||''),n:cleanName(c.n)||'Pilot',s:+c.s||0})):[];
+  if(res.mine)applyChamp(res.mine);
   CB.state='live';refreshBoards()}
+/* Weekly champion of the All topics board: prize stars for each new win, and champion rockets */
+const WEEK_PRIZE=3000;
+function applyChamp(m){const wins=Math.max(0,+m.wins||0),c={wins,streak:Math.max(0,+m.streak||0),best:Math.max(0,+m.best||0)};
+  const seen=S.winsSeen||0;S.champ=c;
+  if(wins>seen){const n=wins-seen;S.winsSeen=wins;save();
+    setTimeout(()=>{addStars(WEEK_PRIZE*n);SFX.win();confetti();
+      toast(`👑 You won the week! +${(WEEK_PRIZE*n).toLocaleString()} stars`);if(c.streak>1)setTimeout(()=>toast(`${c.streak} weeks in a row!`),1800)},800)}
+  else if(wins<seen){S.winsSeen=wins;save()}else save()}
+const lastChamps=()=>{const c=CB.champs||[];if(!c.length)return[];const w=c.reduce((a,x)=>x.wk>a?x.wk:a,'');return c.filter(x=>x.wk===w)};
 function initSheetBoard(){
   if(!S.tok){const a=new Uint8Array(16);crypto.getRandomValues(a);S.tok=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');save()}
   CB.mode='sheet';CB.me='me';CB.db={};CB.state='loading';refreshBoards();
@@ -1866,7 +1973,9 @@ function renderClassPanel(el){if(!el)return;el._stale=0;
     h+=`<p class="cb-note">${S.pilot?'Change your pilot name.':'Join the class board. Use a first name or nickname your teacher will recognise.'}</p>
       <form class="cb-join" data-cbjoin><input name="n" maxlength="14" autocomplete="off" placeholder="Pilot name" aria-label="Pilot name" required value="${escH(p.n)}"><button class="btn" type="submit">${S.pilot?'Save':'Join'}</button></form>`}
   else h+=`<div class="cb-me">Flying as <b>${escH(S.pilot.n)}</b> · <button type="button" data-cbedit>Change name</button></div>`;
-  if(tab==='week')h+='<div class="cb-bar"><span>Resets every Monday</span></div>';
+  const lc=lastChamps(),crown=new Set(tp==='all'?lc.map(c=>c.id):[]);
+  if(tp==='all'&&lc.length)h+=`<div class="cb-champ">👑 Last week's champion${lc.length>1?'s':''}: <b>${lc.map(c=>escH(c.n)).join(', ')}</b> (${lc[0].s.toLocaleString()})</div>`;
+  if(tab==='week')h+=`<div class="cb-bar"><span>Resets every Monday${tp==='all'?` · Top score wins the week: 👑 +${WEEK_PRIZE.toLocaleString()} stars`:''}</span></div>`;
   if(CB.state==='loading')h+='<p class="cb-note">Connecting to the class board…</p>';
   else if(CB.state==='slow')h+='<p class="cb-note">Can\'t reach the class board yet. Scores will appear once it connects.</p>';
   else if(CB.state==='error')h+='<p class="cb-note">The class board isn\'t available right now. Your scores are still saved on this device.</p>';
@@ -1874,7 +1983,7 @@ function renderClassPanel(el){if(!el)return;el._stale=0;
   const rows=boardRows(tab,tp),n=small?8:10,top=rows.slice(0,n),meI=rows.findIndex(r=>r.id===CB.me);
   if(!rows.length&&CB.state!=='loading')h+=`<ol><li class="empty" style="display:block;background:none;padding:0">${tab==='week'?'No scores yet this week. Launch a run to take first place!':'No scores yet. Launch a run to be first!'}</li></ol>`;
   else h+='<ol>'+top.map((r,i)=>{const acct=CB.teacher&&CB.names[r.id]&&CB.names[r.id]!==r.n?` · ${escH(CB.names[r.id])}`:'';
-    return `<li class="cb${r.id===CB.me?' me'+(el._pop?' new':''):''}"><span class="rk">${i+1}</span><span class="nm">${escH(r.n)}<small>${tab==='week'?'This week':'All time'}${acct}</small></span><span class="sc">${r.v}</span>${CB.teacher?`<button type="button" class="x${CB.armed===r.id?' armed':''}" data-cbdel="${escH(r.id)}" aria-label="Remove ${escH(r.n)} from the board">${CB.armed===r.id?'Remove?':'×'}</button>`:'<span></span>'}</li>`}).join('')+'</ol>';
+    return `<li class="cb${r.id===CB.me?' me'+(el._pop?' new':''):''}"><span class="rk">${i+1}</span><span class="nm">${crown.has(r.id)?'<span title="Last week\'s champion">👑</span> ':''}${escH(r.n)}<small>${tab==='week'?'This week':'All time'}${acct}</small></span><span class="sc">${r.v}</span>${CB.teacher?`<button type="button" class="x${CB.armed===r.id?' armed':''}" data-cbdel="${escH(r.id)}" aria-label="Remove ${escH(r.n)} from the board">${CB.armed===r.id?'Remove?':'×'}</button>`:'<span></span>'}</li>`}).join('')+'</ol>';
   if(meI>=n)h+=`<p class="cb-me">You are <b>#${meI+1}</b> with ${rows[meI].v}. ${rows[meI-1].v-rows[meI].v+1} more points to pass ${escH(rows[meI-1].n)}!</p>`;
   if(CB.teacher)h+='<p class="cb-note">Teacher view: you see each player\'s account name and can remove entries with × (removes that player from every board).</p>';
   el.innerHTML=h;el._pop=0}
@@ -1888,7 +1997,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-cbtab],[da
 document.addEventListener('focusout',()=>setTimeout(()=>{['#classPanel','#classPanel2'].forEach(s=>{const el=$(s);if(el&&el._stale&&!el.contains(document.activeElement))renderClassPanel(el)})},0));
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-cbjoin]');if(!f)return;e.preventDefault();
   const n=cleanName(f.n.value);if(!n){f.n.focus();return}
-  S.pilot={n};save();CB.editing=false;document.activeElement.blur();
+  S.pilot={n};save();CB.editing=false;document.activeElement.blur();renderPilotCard();
   if(CB.afterJoin){const a=CB.afterJoin;CB.afterJoin=null;a()}else postScore(0,'');refreshBoards()});
 $('#goRun').onclick=startRun;
 $('#runTopics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.runTopic=b.dataset.t;save();renderHome()});
@@ -1899,7 +2008,12 @@ const RANKS=[['Cadet',0],['Pilot',2000],['Captain',10000],['Commander',35000],['
 function rankOf(xp){let i=0;while(i<RANKS.length-1&&xp>=RANKS[i+1][1])i++;return i}
 function addXP(n){const before=rankOf(S.xp||0);S.xp=(S.xp||0)+Math.max(0,Math.round(n));save();const after=rankOf(S.xp);
   if(after>before)setTimeout(()=>{toast('Rank up: '+RANKS[after][0]+'!');SFX.win();confetti()},1400)}
-function addStars(n){if(!n)return;S.bank=(S.bank||0)+n;save();renderStatus()}
+function addStars(n){if(!n)return;S.bank=(S.bank||0)+n;if(n>0)ST().earned+=n;save();renderStatus()}
+/* lifetime stats for the profile page */
+function ST(){const d={q:0,c:0,by:{},runs:0,gates:0,bestStreak:0,fly:0,earned:0,practice:0,since:''};
+  if(!S.stats||typeof S.stats!=='object')S.stats=d;for(const k in d)if(S.stats[k]===undefined)S.stats[k]=d[k];
+  if(!S.stats.since)S.stats.since=new Date().toISOString().slice(0,10);return S.stats}
+function recStat(tp,ok){const s=ST();s.q++;if(ok)s.c++;if(tp){const b=s.by[tp]||(s.by[tp]={q:0,c:0});b.q++;if(ok)b.c++}}
 const dayStr=off=>{const d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const liveStreak=()=>S.lastDay===dayStr(0)||S.lastDay===dayStr(-1)?(S.dayStreak||0):0;
 function markPlayed(){const t=dayStr(0);if(S.lastDay===t)return;S.dayStreak=S.lastDay===dayStr(-1)?(S.dayStreak||0)+1:1;S.bestDays=Math.max(S.bestDays||0,S.dayStreak);S.lastDay=t;save();renderStatus();
@@ -2036,6 +2150,13 @@ const TROPHY=[
   {id:'run10k',name:'Comet Chaser',body:'#DDF6FF',trim:'#00A3D9',win:'#FFE27A',base:'#FF5A5F',goals:[{t:'Score 25,000 in one All topics run',p:runBestAll,n:25000}]},
   {id:'master3',name:'Master Mind',body:'#2B1D52',trim:'#FFC23D',win:'#E0509A',base:'#FF8636',goals:[{t:'3 stars on every Master mission',p:()=>threeStar(3),n:8}]},
   {id:'mission50',name:'Mission Commander',body:'#16233F',trim:'#11E0A0',win:'#FFC23D',base:'#FF5A5F',goals:[{t:'Complete 50 daily missions',p:()=>S.missionsDone||0,n:50}]},
+  /* Weekly champion rockets: total wins and weeks in a row on the All topics board */
+  {id:'win1',name:'Weekly Champion',champ:1,body:'#FFF4D6',trim:'#E8A400',win:'#FF5A5F',base:'#7A4E00',goals:[{t:'Win the weekly All topics board once',p:()=>(S.champ||{}).wins||0,n:1}]},
+  {id:'win3',name:'Triple Crown',champ:2,body:'#3B2A00',trim:'#FFD966',win:'#5CE1FF',base:'#E8A400',goals:[{t:'Win the weekly All topics board 3 times',p:()=>(S.champ||{}).wins||0,n:3}]},
+  {id:'win10',name:'Hall of Legends',champ:3,body:'#FFFFFF',trim:'#FFC23D',win:'#6B53EE',base:'#C98A00',goals:[{t:'Win the weekly All topics board 10 times',p:()=>(S.champ||{}).wins||0,n:10}]},
+  {id:'wk2',name:'Back-to-Back',champ:1,body:'#E3F2FF',trim:'#E8A400',win:'#2B8BE6',base:'#16233F',goals:[{t:'Win the weekly All topics board 2 weeks in a row',p:()=>(S.champ||{}).best||0,n:2}]},
+  {id:'wk3',name:'Hat-Trick Hero',champ:2,body:'#1D1450',trim:'#FFD966',win:'#E0509A',base:'#11E0A0',goals:[{t:'Win the weekly All topics board 3 weeks in a row',p:()=>(S.champ||{}).best||0,n:3}]},
+  {id:'wk5',name:'Unstoppable Dynasty',champ:3,body:'#14102E',trim:'#FFE27A',win:'#FF5A5F',base:'#FFC23D',goals:[{t:'Win the weekly All topics board 5 weeks in a row',p:()=>(S.champ||{}).best||0,n:5}]},
   {id:'infinity',name:'Infinity Nova',ultra:true,body:'#2A1B5E',trim:'#FFD966',win:'#FF7AC6',base:'#5CE1FF',
     goals:[{t:'3 stars on all 24 practice missions (every topic, every level)',p:()=>threeStar(1)+threeStar(2)+threeStar(3),n:24},{t:`Score ${ULTRA_SCORE.toLocaleString()} in one All topics run`,p:runBestAll,n:ULTRA_SCORE}]}];
 const ALLSKINS=SKINS.concat(TROPHY);
@@ -2076,7 +2197,7 @@ function shopCard(it,kind){const own=S.owned[kind].includes(it.id),eq=(kind==='s
 function trophyCard(s){const own=S.owned.skins.includes(s.id),eq=S.skin===s.id;
   const goals=s.goals.map(g=>{const v=Math.min(g.p(),g.n);return `<span class="tg"><span>${g.t}</span><span class="tb"><i style="width:${Math.round(v/g.n*100)}%"></i></span><small>${v.toLocaleString()} / ${g.n.toLocaleString()}</small></span>`}).join('');
   return `<button class="shop-it trophy ${s.ultra?'ultra':''} ${eq?'eq':''} ${own?'':'lock'}" style="--rc:${s.trim}" type="button" data-k="skins" data-id="${s.id}">
-    <span class="pv">${own?'':'<span class="lockic" aria-hidden="true">🔒</span>'}<img src="${skinURL(s)}" alt=""></span><span class="rar">${s.ultra?'Ultra Legendary':'Trophy'}</span>
+    <span class="pv">${own?'':'<span class="lockic" aria-hidden="true">🔒</span>'}<img src="${skinURL(s)}" alt=""></span><span class="rar ${s.champ?'champ':''}">${s.ultra?'Ultra Legendary':s.champ?'👑 Champion '+['I','II','III'][s.champ-1]:'Trophy'}</span>
     <span class="nm">${s.name}</span>${own?'':goals}<span class="st">${eq?'Equipped':own?'Equip':'Locked'}</span></button>`}
 function upCard(u){const l=S.up[u.id]||0,max=l>=u.max,cost=max?0:u.cost[l],can=(S.bank||0)>=cost;
   return `<div class="upg" style="--pc:${u.c}" id="up-${u.id}"><span class="upg-ic">${UPICON[u.id]}</span><div><h3>${u.name}</h3><p>Now: ${u.say(l)}${max?'':`<br>Next: ${u.say(l+1)}`}</p>
@@ -2103,6 +2224,69 @@ $('#hangar').addEventListener('click',e=>{
   else SFX.ok();
   if(kind==='skins')S.skin=it.id;else S.trail=it.id;save();renderHangar()});
 $('#goHangar').onclick=openHangar;$('#tbStars').onclick=openHangar;
+
+/* ================= Pilot profile ================= */
+function openProfile(){G={mode:'profile'};renderProfile();show('profile')}
+$('#pilotCard').onclick=openProfile;
+const RANK_IC=['•','✈','⚓','★','♛','✦'],RANK_RING=[['#ffffff55','#D5DBEE'],['#C98A5055','#8A5528'],['#E3A06666','#C98243'],['#E9EEF677','#B5BFCF'],['#FFE07088','#F2C230'],['#E0509A88','#5CE1FF']];
+const rankBadge=(i,big)=>`<span class="rkb rk${i}${big?' big':''}"><span class="ri" aria-hidden="true">${RANK_IC[i]}</span>${RANKS[i][0]}</span>`;
+/* the Pilot card on home: rocket, rank, XP to next rank and the key stats; opens the full profile */
+function renderPilotCard(){const el=$('#pilotCard');if(!el)return;const s=ST(),xp=S.xp||0,ri=rankOf(xp),nx=RANKS[ri+1],pct=nx?Math.round((xp-RANKS[ri][1])/(nx[1]-RANKS[ri][1])*100):100;
+  const acc=s.q?Math.round(s.c/s.q*100)+'%':'–',best=+((S.best['run-all']||{}).score)||0,wins=(S.champ||{}).wins||0,[rc,rc2]=RANK_RING[ri];
+  el.innerHTML=`<span class="pc-rk" style="--rc:${rc};--rc2:${rc2}"><img src="${skinURL(curSkin())}" alt=""></span>
+    <span class="pc-id"><span class="eyebrow">Your pilot</span><span class="pc-name">${escH(S.pilot?S.pilot.n:'Rocket pilot')}</span>${rankBadge(ri)}</span>
+    <span class="pc-xp"><span class="bar"><i style="width:${pct}%"></i></span><small>${nx?`${(nx[1]-xp).toLocaleString()} XP to ${nx[0]}`:'Top rank reached!'}</small></span>
+    <span class="pc-stats"><div><b>${best.toLocaleString()}</b><span>Best score</span></div><div><b>${acc}</b><span>Accuracy</span></div><div><b>${wins}${wins?' 👑':''}</b><span>Weekly wins</span></div><div><b>${liveStreak()}🔥</b><span>Day streak</span></div></span>
+    <span class="pc-go">View full profile →</span>`}
+function renderProfile(){const s=ST(),xp=S.xp||0,ri=rankOf(xp),nx=RANKS[ri+1],pct=nx?Math.round((xp-RANKS[ri][1])/(nx[1]-RANKS[ri][1])*100):100;
+  const acc=s.q?Math.round(s.c/s.q*100):null,champ=S.champ||{wins:0,streak:0,best:0};
+  const three=threeStar(1)+threeStar(2)+threeStar(3),tro=TROPHY.filter(x=>S.owned.skins.includes(x.id)).length;
+  const bestAll=+((S.best['run-all']||{}).score)||0,name=S.pilot?S.pilot.n:'Rocket pilot';
+  const tile=(v,l,sub)=>`<div class="pf-tile"><b>${v}</b><span>${l}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+  const topics=RT.map(t=>{const b=s.by[t]||{q:0,c:0};return{t,q:b.q,p:b.q?Math.round(b.c/b.q*100):null}});
+  const rated=topics.filter(x=>x.q>=5),strong=rated.slice().sort((a,b)=>b.p-a.p)[0],weak=rated.slice().sort((a,b)=>a.p-b.p)[0];
+  const mins=Math.round(s.fly/60),flyTxt=mins>=60?`${Math.floor(mins/60)}h ${mins%60}m`:`${mins} min`;
+  const lc=lastChamps();
+  $('#profBody').innerHTML=`
+  <div class="pf-hero">
+    <div class="pf-rk"><img src="${skinURL(curSkin())}" alt=""></div>
+    <div class="pf-id">
+      <span class="eyebrow">${champ.wins?`👑 ${champ.wins}× weekly champion`:'Pilot'}</span>
+      <h2>${escH(name)}</h2>
+      <div class="pf-rank">${rankBadge(ri,true)}<span>${nx?`<b>${(nx[1]-xp).toLocaleString()} XP</b> to ${nx[0]}`:'Top rank reached!'}</span></div>
+      <div class="pf-xp"><i style="width:${pct}%"></i></div>
+      <small class="pf-xpt">${xp.toLocaleString()} XP${nx?` / ${nx[1].toLocaleString()}`:''}</small>
+    </div>
+    <div class="pf-acc" style="--p:${acc||0}"><div><b>${acc===null?'–':acc+'%'}</b><span>accuracy</span></div></div>
+  </div>
+  <div class="pf-grid">
+    ${tile(s.q.toLocaleString(),'Questions answered',`${s.c.toLocaleString()} correct`)}
+    ${tile(bestAll.toLocaleString(),'Best All topics score','main board')}
+    ${tile(s.runs,'Endless runs',`${s.gates.toLocaleString()} gates cleared`)}
+    ${tile(s.bestStreak,'Longest gate streak')}
+    ${tile(flyTxt,'Time flying')}
+    ${tile((s.earned||0).toLocaleString(),'Stars earned',`${(S.bank||0).toLocaleString()} to spend`)}
+    ${tile(`${three}/24`,'3-star missions',`${s.practice} missions played`)}
+    ${tile(S.fixedTotal||0,'Mistakes mastered',`${S.mistakes.length} waiting`)}
+    ${tile(`${liveStreak()} 🔥`,'Day streak',(d=>`best ${d} day${d===1?'':'s'}`)(Math.max(S.bestDays||0,S.dayStreak||0)))}
+    ${tile(champ.wins,'Weekly wins',`best run ${champ.best} week${champ.best===1?'':'s'}`)}
+    ${tile(`${S.owned.skins.length-tro}/${SKINS.length}`,'Rockets owned',`${tro}/${TROPHY.length} trophies`)}
+    ${tile(Object.values(S.up).reduce((a,b)=>a+b,0),'Upgrades bought')}
+  </div>
+  <div class="pf-two">
+    <div class="panel pf-topics"><h3>Accuracy by topic</h3>
+      ${strong&&weak&&strong.t!==weak.t?`<p class="pf-tip">Strongest: <b>${topicName(strong.t)}</b> · Practise next: <b>${topicName(weak.t)}</b></p>`:'<p class="pf-tip">Answer at least 5 questions in a topic to see your strongest and weakest.</p>'}
+      ${topics.map(x=>`<div class="pf-bar"><span>${topicName(x.t)}</span><div class="pf-track"><i style="width:${x.p||0}%;background:${x.p===null?'transparent':x.p>=80?'#11B386':x.p>=60?'#FFC23D':'#FF5A5F'}"></i></div><b>${x.p===null?'–':x.p+'%'}</b><small>${x.q} q</small></div>`).join('')}
+    </div>
+    <div class="panel pf-side">
+      <h3>Best run scores</h3>
+      <div class="pf-best">${BOARD_TPS.map(t=>{const b=+((S.best['run-'+t]||{}).score)||0;return `<div class="${t==='all'?'main':''}"><span>${t==='all'?'★ All topics':topicName(t)}</span><b>${b?b.toLocaleString():'–'}</b></div>`}).join('')}</div>
+      <h3>Rank ladder</h3>
+      <ol class="pf-ladder">${RANKS.map(([n,v],i)=>`<li class="${i<ri?'done':i===ri?'now':'later'}">${rankBadge(i)}<small>${i<=ri?(i===ri?'You are here':'✓ Reached'):v.toLocaleString()+' XP'}</small></li>`).join('')}</ol>
+      ${lc.length?`<h3>Last week's champion</h3><p class="pf-tip">👑 <b>${lc.map(c=>escH(c.n)).join(', ')}</b> with ${lc[0].s.toLocaleString()}. Beat everyone on the All topics board this week to win ${WEEK_PRIZE.toLocaleString()} stars.</p>`:''}
+    </div>
+  </div>
+  <p class="muted" style="margin:4px 2px">Playing since ${s.since?new Date(s.since+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'today'}. Stats are saved on this device.</p>`}
 
 /* ================= settings menu ================= */
 const SPK_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
