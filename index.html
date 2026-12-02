@@ -261,6 +261,16 @@ html.nobg #bg{display:none}
 .pf-ladder li.now{background:linear-gradient(90deg,#1A1550,#2E2378);color:#FFE27A;box-shadow:0 0 0 2px #FFC23D}
 .pf-ladder li.later .rkb{opacity:.6;filter:saturate(.7)}
 @media (max-width:720px){.pf-two{grid-template-columns:1fr}.pf-hero{grid-template-columns:auto minmax(0,1fr)}.pf-acc{grid-column:1/-1;justify-self:center}.pf-bar{grid-template-columns:7em minmax(0,1fr) 2.8em 2.6em;font-size:.8rem}}
+.buy-bg{position:fixed;inset:0;z-index:80;background:#0B0E2Eb3;display:grid;place-items:center;padding:16px;animation:fadein .2s}
+.buy-card{width:min(380px,100%);background:var(--paper);color:var(--ink);border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  box-shadow:0 10px 0 #0006;animation:slideup .3s cubic-bezier(.2,1.1,.4,1)}
+.buy-pv{width:120px;height:120px;border-radius:22px;display:grid;place-items:center;background:radial-gradient(circle,#5CE1FF44,transparent 65%),linear-gradient(160deg,#141A4A,#2A1C6E)}
+.buy-pv img{width:78%}.buy-pv .swatch{width:62%;aspect-ratio:1;border-radius:50%;display:block}.buy-pv .upg-ic{width:76px;height:76px;box-shadow:none;background:none}.buy-pv .upg-ic svg{width:56px;height:56px}
+.buy-card h3{margin:0;font-size:1.35rem}
+.buy-line{margin:0;color:var(--ink-2);font-weight:700;font-size:.92rem;line-height:1.4}.buy-line b{color:var(--ink)}
+.buy-cost{display:flex;flex-direction:column;gap:2px;font-weight:800;font-size:.92rem;background:var(--sky);border-radius:14px;padding:8px 14px;width:100%}
+.buy-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;width:100%}.buy-btns .btn{width:100%;padding:11px 8px}
+@keyframes fadein{from{opacity:0}}
 .touch-tip{display:none}
 @media (pointer:coarse){.touch-tip{display:block}.key-tip{display:none}}
 .store-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center;padding:clamp(16px,3vw,24px);border-radius:26px;color:#fff;
@@ -2217,13 +2227,32 @@ $('#hangar').addEventListener('click',e=>{
   const tb=e.target.closest('[data-st]');if(tb){S.storeTab=tb.dataset.st;save();SFX.flip();renderHangar();return}
   const ub=e.target.closest('[data-up]');if(ub){const u=UPG.find(x=>x.id===ub.dataset.up),l=S.up[u.id]||0;if(l>=u.max)return;const cost=u.cost[l];
     if((S.bank||0)<cost){const card=ub.closest('.upg');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');SFX.bad();return}
-    S.bank-=cost;S.up[u.id]=l+1;save();SFX.win();const r=ub.getBoundingClientRect();burst(r.left+r.width/2,r.top,[u.c,'#FFC23D','#fff'],28);toast(`${u.name} level ${l+1}!`);renderHangar();return}
+    const r=ub.getBoundingClientRect();
+    confirmBuy({title:`Upgrade ${u.name} to level ${l+1}?`,pv:`<span class="upg-ic" style="--pc:${u.c}">${UPICON[u.id]}</span>`,line:u.say(l+1),cost,
+      yes:()=>{if((S.bank||0)<cost||(S.up[u.id]||0)!==l)return;S.bank-=cost;S.up[u.id]=l+1;save();SFX.win();burst(r.left+r.width/2,r.top,[u.c,'#FFC23D','#fff'],28);toast(`${u.name} level ${l+1}!`);renderHangar()}});return}
   const b=e.target.closest('.shop-it');if(!b)return;const kind=b.dataset.k,list=kind==='skins'?ALLSKINS:TRAILS,it=list.find(x=>x.id===b.dataset.id);
   if(it.goals&&!S.owned.skins.includes(it.id)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');SFX.bad();toast('Earn it: '+it.goals.map(g=>g.t).join(' + '));return}
+  const equip=()=>{if(kind==='skins')S.skin=it.id;else S.trail=it.id;save();renderHangar()};
   if(!S.owned[kind].includes(it.id)){if((S.bank||0)<it.price){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');SFX.bad();return}
-    S.bank-=it.price;S.owned[kind].push(it.id);SFX.win();const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,['#FFC23D','#11B386','#E0509A','#fff'],36);toast('Unlocked '+it.name+'!')}
-  else SFX.ok();
-  if(kind==='skins')S.skin=it.id;else S.trail=it.id;save();renderHangar()});
+    const r=b.getBoundingClientRect();
+    confirmBuy({title:`Buy ${it.name}?`,pv:kind==='skins'?`<img src="${skinURL(it)}" alt="">`:`<span class="swatch" style="background:${trailCSS(it)}"></span>`,
+      line:kind==='skins'?'A new rocket. It will be equipped straight away.':'A new engine trail. It will be equipped straight away.',cost:it.price,
+      yes:()=>{if((S.bank||0)<it.price||S.owned[kind].includes(it.id))return;S.bank-=it.price;S.owned[kind].push(it.id);SFX.win();
+        burst(r.left+r.width/2,r.top+r.height/2,['#FFC23D','#11B386','#E0509A','#fff'],36);toast('Unlocked '+it.name+'!');equip()}});return}
+  SFX.ok();equip()});
+/* confirm before spending stars */
+function confirmBuy(o){$('#buyBg')?.remove();const prevFocus=document.activeElement,bank=S.bank||0;
+  const bg=document.createElement('div');bg.id='buyBg';bg.className='buy-bg';
+  bg.innerHTML=`<div class="buy-card" role="dialog" aria-modal="true" aria-labelledby="buyT"><div class="buy-pv">${o.pv}</div><h3 id="buyT">${o.title}</h3>
+    <p class="buy-line">${o.line||''}</p>
+    <div class="buy-cost"><span>Cost <b>★ ${o.cost.toLocaleString()}</b></span><span>You'll have <b>★ ${(bank-o.cost).toLocaleString()}</b> left</span></div>
+    <div class="buy-btns"><button class="btn alt" type="button" data-no>Cancel</button><button class="btn" type="button" data-yes>Buy · ★ ${o.cost.toLocaleString()}</button></div></div>`;
+  document.body.appendChild(bg);SFX.flip();
+  const close=yes=>{bg.remove();document.removeEventListener('keydown',key,true);if(prevFocus&&prevFocus.focus)prevFocus.focus({preventScroll:true});if(yes)o.yes()};
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(false)}else if(e.key==='Tab'){const f=[...bg.querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}else e.stopPropagation()};
+  document.addEventListener('keydown',key,true);
+  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-no]'))close(false);else if(e.target.closest('[data-yes]'))close(true)});
+  bg.querySelector('[data-yes]').focus({preventScroll:true})}
 $('#goHangar').onclick=openHangar;$('#tbStars').onclick=openHangar;
 
 /* ================= Pilot profile ================= */
