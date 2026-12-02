@@ -2158,7 +2158,8 @@ const TROPHY=[
   {id:'wk3',name:'Hat-Trick Hero',champ:2,body:'#1D1450',trim:'#FFD966',win:'#E0509A',base:'#11E0A0',goals:[{t:'Win the weekly All topics board 3 weeks in a row',p:()=>(S.champ||{}).best||0,n:3}]},
   {id:'wk5',name:'Unstoppable Dynasty',champ:3,body:'#14102E',trim:'#FFE27A',win:'#FF5A5F',base:'#FFC23D',goals:[{t:'Win the weekly All topics board 5 weeks in a row',p:()=>(S.champ||{}).best||0,n:5}]},
   {id:'infinity',name:'Infinity Nova',ultra:true,body:'#2A1B5E',trim:'#FFD966',win:'#FF7AC6',base:'#5CE1FF',
-    goals:[{t:'3 stars on all 24 practice missions (every topic, every level)',p:()=>threeStar(1)+threeStar(2)+threeStar(3),n:24},{t:`Score ${ULTRA_SCORE.toLocaleString()} in one All topics run`,p:runBestAll,n:ULTRA_SCORE}]}];
+    goals:[{t:'3 stars on all 24 practice missions (every topic, every level)',p:()=>threeStar(1)+threeStar(2)+threeStar(3),n:24},{t:`Score ${ULTRA_SCORE.toLocaleString()} in one All topics run`,p:runBestAll,n:ULTRA_SCORE},
+      {t:'Win the weekly All topics board 3 times',p:()=>(S.champ||{}).wins||0,n:3}]}];
 const ALLSKINS=SKINS.concat(TROPHY);
 const goalMet=s=>s.goals.every(g=>g.p()>=g.n);
 let unlockQ=0;
