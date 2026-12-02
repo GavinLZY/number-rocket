@@ -227,6 +227,12 @@ html.nobg #bg{display:none}
 .run-note b{color:#FFE27A}
 .cb-topic{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .cb-topic select{font:inherit;font-weight:800;border:2px solid var(--rule);border-radius:10px;padding:4px 8px;background:var(--paper);color:var(--ink);max-width:100%}
+.board ol.cb-click{cursor:pointer;border-radius:14px;transition:transform .15s}
+.board ol.cb-click:hover{transform:translateY(-2px)}
+.cb-more{border:0;background:var(--sky);color:var(--ink);font:inherit;font-weight:900;font-size:.9rem;padding:9px 12px;border-radius:12px;cursor:pointer;width:100%}
+.cb-more:hover{background:#DCE4FF}
+.fullboard{max-width:720px;width:100%;margin:0 auto}
+.fullboard ol{max-height:none}
 .cb-champ{font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:12px;background:linear-gradient(90deg,#FFF3C4,#FFE7A0);color:#5A4300}
 .cb-badge{font-size:.72rem;font-weight:900;padding:3px 9px;border-radius:999px;background:#FFC23D;color:#16233F}
 .cb-badge.prac{background:var(--sky);color:var(--ink-2)}
@@ -811,6 +817,15 @@ html.nobg #bg{display:none}
     </div>
   </section>
 
+  <!-- FULL LEADERBOARD -->
+  <section id="board" hidden>
+    <div class="hud">
+      <button class="back" type="button" id="boardBack">&larr; Back</button>
+      <span class="chip"><span class="dot" style="background:var(--sun)"></span>Full leaderboard</span>
+    </div>
+    <div class="panel board fullboard" id="classPanel3"></div>
+  </section>
+
   <!-- PROFILE -->
   <section id="profile" hidden>
     <div class="hud">
@@ -1357,7 +1372,7 @@ function drawBg(t){bctx.clearRect(0,0,innerWidth,innerHeight);for(const g of gly
   bctx.globalAlpha=g.a;bctx.fillStyle=g.c;bctx.font=`700 ${g.s}px Fredoka, sans-serif`;bctx.fillText(g.t,g.x+Math.sin(t/1600+g.ph)*10,g.y)}if(!RM)requestAnimationFrame(drawBg)}
 
 /* ================= screens ================= */
-const screens=['home','run','fix','hangar','profile','play','match','line','results'];
+const screens=['home','run','fix','hangar','profile','board','play','match','line','results'];
 function show(id){screens.forEach(s=>$('#'+s).hidden=s!==id);scrollTo({top:0,behavior:'instant'})}
 const starSVG=(on,cls='')=>`<svg viewBox="0 0 24 24" class="${cls}"><path class="${on?'star-on':'star-off'}" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>`;
 const bestOf=(mode,topic)=>S.best[`${mode}-${topic}-${S.level}`];
@@ -1892,9 +1907,9 @@ function runOver(){
 }
 /* local Hall of Fame keeps the top 10 per topic board */
 const entryTp=b=>b.tp||BOARD_TPS.find(t=>topicName(t)===b.t)||'all';
-function renderBoard(el,hi,tp='all'){if(!el)return;const list=S.board.filter(b=>entryTp(b)===tp);
-  if(!list.length){el.innerHTML='<li class="empty" style="display:block;background:none;padding:0">No scores yet. Launch a run and be the first name up here!</li>';return}
-  el.innerHTML=list.slice(0,10).map((b,i)=>`<li class="${b.id===hi?'me':''}"><span class="rk">${i+1}</span><span class="nm">${b.n.replace(/[<>&"]/g,'')}<small>${b.t}</small></span><span class="sc">${b.s}</span></li>`).join('')}
+function renderBoard(el,hi,tp='all',limit=10){if(!el)return 0;const list=S.board.filter(b=>entryTp(b)===tp);
+  if(!list.length){el.innerHTML='<li class="empty" style="display:block;background:none;padding:0">No scores yet. Launch a run and be the first name up here!</li>';return 0}
+  el.innerHTML=list.slice(0,limit).map((b,i)=>`<li class="${b.id===hi?'me':''}"><span class="rk">${i+1}</span><span class="nm">${b.n.replace(/[<>&"]/g,'')}<small>${b.t}</small></span><span class="sc">${b.s}</span></li>`).join('');return list.length}
 /* ================= class board (shared across devices) ================= */
 /* One doc per student at scores/<viewer id>: {n name, c class, s all-time best, t topic, wk week key, ws week best, at}.
    Everyone reads; each student writes only their own doc; the teacher (owner/editor) can remove any. */
@@ -1972,13 +1987,19 @@ function postScore(sc,tp){tp=okTp(tp);
 function boardRows(tab,tp='all'){const wk=CB.wk||weekKey();
   return CB.rows.filter(r=>r.tp===tp&&(tab==='all'||r.wk===wk))
     .map(r=>({...r,v:tab==='all'?r.s:r.ws})).filter(r=>r.v>0||r.id===CB.me).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n))}
-function refreshBoards(){['#classPanel','#classPanel2'].forEach(s=>{const el=$(s);if(!el)return;
+function refreshBoards(){['#classPanel','#classPanel2','#classPanel3'].forEach(s=>{const el=$(s);if(!el)return;
   if(el.contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName)){el._stale=1;return}renderClassPanel(el)})}
+/* boards show the top 5; tapping a board (or "See full board") opens the whole thing */
+const BOARD_TOP=5;
+function openBoard(src){const p=$('#classPanel3');p._tp=(src&&src._tp)||'all';p._hi=src&&src._hi;
+  CB.backTo=screens.find(s=>!$('#'+s).hidden)||'home';CB.backY=scrollY;show('board');renderClassPanel(p)}
+$('#boardBack').onclick=()=>{const to=CB.backTo||'home',y=CB.backY||0;if(to==='home')renderHome();else refreshBoards();show(to);requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))};
 function renderClassPanel(el){if(!el)return;el._stale=0;
-  const cloud=CB.state!=='off',tab=cloud?S.cbTab:'device',small=el.id==='classPanel',tp=okTp(el._tp||'all');
+  const cloud=CB.state!=='off',tab=cloud?S.cbTab:'device',full=el.id==='classPanel3',tp=okTp(el._tp||'all');
   let h=`<div class="cb-head"><h2>${tab==='device'?'Hall of Fame':'Class board'}</h2>${cloud?`<div class="cb-tabs" role="group" aria-label="Which scores">${[['week','This week'],['all','All time'],['device','This device']].map(([k,l])=>`<button type="button" data-cbtab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>`:''}</div>`;
   h+=`<div class="cb-topic"><select data-cbtopic aria-label="Which leaderboard">${BOARD_TPS.map(t=>`<option value="${t}"${t===tp?' selected':''}>${t==='all'?'★ All topics (main board)':topicName(t)+' (practice board)'}</option>`).join('')}</select>${tp==='all'?'<span class="cb-badge">Main competition</span>':'<span class="cb-badge prac">Practice board</span>'}</div>`;
-  if(tab==='device'){el.innerHTML=h+'<ol></ol>';renderBoard(el.querySelector('ol'),el._hi,tp);return}
+  if(tab==='device'){el.innerHTML=h+`<ol${full?'':' class="cb-click" data-cbfull title="See the full board"'}></ol>`;const cnt=renderBoard(el.querySelector('ol'),el._hi,tp,full?10:BOARD_TOP);
+    if(!full&&cnt>BOARD_TOP)el.insertAdjacentHTML('beforeend',`<button class="cb-more" type="button" data-cbfull>See full board · ${cnt} pilots →</button>`);return}
   if(!S.pilot||CB.editing){const p=S.pilot||{n:''};
     h+=`<p class="cb-note">${S.pilot?'Change your pilot name.':'Join the class board. Use a first name or nickname your teacher will recognise.'}</p>
       <form class="cb-join" data-cbjoin><input name="n" maxlength="14" autocomplete="off" placeholder="Pilot name" aria-label="Pilot name" required value="${escH(p.n)}"><button class="btn" type="submit">${S.pilot?'Save':'Join'}</button></form>`}
@@ -1990,14 +2011,17 @@ function renderClassPanel(el){if(!el)return;el._stale=0;
   else if(CB.state==='slow')h+='<p class="cb-note">Can\'t reach the class board yet. Scores will appear once it connects.</p>';
   else if(CB.state==='error')h+='<p class="cb-note">The class board isn\'t available right now. Your scores are still saved on this device.</p>';
   if(CB.writeErr)h+=CB.mode==='sheet'?'<p class="cb-note"><b>Your last score couldn\'t be posted.</b> Check the internet connection. Your next run will post as normal.</p>':'<p class="cb-note"><b>Your score couldn\'t be posted.</b> Ask your teacher to share the game with you as a Contributor, then reopen it.</p>';
-  const rows=boardRows(tab,tp),n=small?8:10,top=rows.slice(0,n),meI=rows.findIndex(r=>r.id===CB.me);
+  const rows=boardRows(tab,tp),n=full?Infinity:BOARD_TOP,top=rows.slice(0,n),meI=rows.findIndex(r=>r.id===CB.me);
   if(!rows.length&&CB.state!=='loading')h+=`<ol><li class="empty" style="display:block;background:none;padding:0">${tab==='week'?'No scores yet this week. Launch a run to take first place!':'No scores yet. Launch a run to be first!'}</li></ol>`;
-  else h+='<ol>'+top.map((r,i)=>{const acct=CB.teacher&&CB.names[r.id]&&CB.names[r.id]!==r.n?` · ${escH(CB.names[r.id])}`:'';
+  else h+=`<ol${full?'':' class="cb-click" data-cbfull title="See the full board"'}>`+top.map((r,i)=>{const acct=CB.teacher&&CB.names[r.id]&&CB.names[r.id]!==r.n?` · ${escH(CB.names[r.id])}`:'';
     return `<li class="cb${r.id===CB.me?' me'+(el._pop?' new':''):''}"><span class="rk">${i+1}</span><span class="nm">${crown.has(r.id)?'<span title="Last week\'s champion">👑</span> ':''}${escH(r.n)}<small>${tab==='week'?'This week':'All time'}${acct}</small></span><span class="sc">${r.v}</span>${CB.teacher?`<button type="button" class="x${CB.armed===r.id?' armed':''}" data-cbdel="${escH(r.id)}" aria-label="Remove ${escH(r.n)} from the board">${CB.armed===r.id?'Remove?':'×'}</button>`:'<span></span>'}</li>`}).join('')+'</ol>';
   if(meI>=n)h+=`<p class="cb-me">You are <b>#${meI+1}</b> with ${rows[meI].v}. ${rows[meI-1].v-rows[meI].v+1} more points to pass ${escH(rows[meI-1].n)}!</p>`;
+  if(!full&&rows.length>BOARD_TOP)h+=`<button class="cb-more" type="button" data-cbfull>See full board · ${rows.length} pilots →</button>`;
+  if(full&&meI>0)h+=`<p class="cb-me">You are <b>#${meI+1}</b> of ${rows.length}. ${rows[meI-1].v-rows[meI].v+1} more points to pass ${escH(rows[meI-1].n)}!</p>`;
   if(CB.teacher)h+='<p class="cb-note">Teacher view: you see each player\'s account name and can remove entries with × (removes that player from every board).</p>';
   el.innerHTML=h;el._pop=0}
 document.addEventListener('change',e=>{const s=e.target.closest('[data-cbtopic]');if(!s)return;const p=s.closest('.board');if(!p)return;p._tp=s.value;s.blur();CB.armed=null;renderClassPanel(p)});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-cbfull]');if(f&&!e.target.closest('[data-cbdel]')){SFX.flip();openBoard(f.closest('.board'));return}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-cbtab],[data-cbedit],[data-cbdel]');if(!t)return;
   if(t.dataset.cbtab){S.cbTab=t.dataset.cbtab;save();CB.armed=null;refreshBoards();return}
   if('cbedit' in t.dataset){CB.editing=true;refreshBoards();const i=$$('[data-cbjoin] input').find(x=>x.offsetParent);if(i)i.focus();return}
